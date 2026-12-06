@@ -10,7 +10,6 @@ import { dialogAlt, imageProps, leadShot, thumbProps } from '../components/dialo
 import { FEATURED_TOOLS } from '../data/featured'
 import { MarkDrawing } from '../components/blueprint/Blueprint'
 import { ConnectorFlow } from '../components/blueprint/ConnectorFlow'
-import { useReveal } from '../components/blueprint/useReveal'
 
 /** A floor plan that draws itself behind the live dialog. Decorative. */
 function BlueprintLines() {
@@ -194,7 +193,6 @@ const DESKTOP = [
 
 export default function HomeSections() {
   const { hash } = useLocation()
-  useReveal()
   useEffect(() => {
     if (!hash) return
     const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView())
@@ -204,21 +202,21 @@ export default function HomeSections() {
     <>
       <section className="try" data-continuity-bg="paper-2" aria-labelledby="try-title">
         <div className="wrap-wide">
-          <div className="split-head" data-reveal>
+          <div className="split-head">
             <h2 id="try-title">Look inside one tool</h2>
             <p>Step through the real windows of one tool from each suite, exactly as they open in Revit.</p>
           </div>
-          <div data-reveal><LiveStage /></div>
+          <LiveStage />
         </div>
       </section>
 
       <section className="suites" data-continuity-bg="paper" aria-labelledby="suites-title">
         <div className="wrap">
-          <div className="split-head" data-reveal>
+          <div className="split-head">
             <h2 id="suites-title">Three suites, one ribbon</h2>
             <p>{STATS.revitTools} Revit add-ins on one ribbon, in three suites: one for documents, one for the model and its data, one for checking it.</p>
           </div>
-          <div data-reveal><Suites /></div>
+          <Suites />
         </div>
       </section>
 
@@ -226,7 +224,7 @@ export default function HomeSections() {
 
       <section className="home-desktop" data-continuity-bg="paper" aria-labelledby="home-desktop-title">
         <div className="wrap">
-          <div className="split-head" data-reveal>
+          <div className="split-head">
             <h2 id="home-desktop-title">AI and desktop apps</h2>
             <p>I3D turns a photo or a mesh into a Revit family, the Assistant answers questions about the open model and plans the change, and the MCP Connector lets AI apps such as Claude work in Revit, Rhino, SketchUp, AutoCAD and Blender, with every change shown to you first.</p>
           </div>
@@ -245,7 +243,7 @@ export default function HomeSections() {
 
       <section className="ah-contact" data-continuity-bg="paper">
         <MarkDrawing />
-        <div className="wrap ah-contact-grid" data-reveal>
+        <div className="wrap ah-contact-grid">
           <h2>An architect who can also build the tools</h2>
           <div>
             <p>If your team needs someone who designs, documents, models, renders and automates, I would like to hear from you.</p>

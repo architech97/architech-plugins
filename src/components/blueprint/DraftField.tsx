@@ -81,14 +81,6 @@ export function DraftField({ hostRef }: { hostRef: React.RefObject<HTMLElement |
       for (let x = MAJOR + .5; x < w; x += MAJOR) { ctx.moveTo(x, 0); ctx.lineTo(x, h) }
       for (let y = MAJOR + .5; y < h; y += MAJOR) { ctx.moveTo(0, y); ctx.lineTo(w, y) }
       ctx.stroke()
-      // A brighter halo of grid round the pointer, like a lit drafting lamp.
-      if (pointer && fine) {
-        const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 220)
-        g.addColorStop(0, BP + '30'); g.addColorStop(1, BP + '00')
-        ctx.globalAlpha = 1
-        ctx.fillStyle = g
-        ctx.fillRect(pointer.x - 220, pointer.y - 220, 440, 440)
-      }
       ctx.globalAlpha = 1
     }
 

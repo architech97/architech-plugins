@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { CountUp } from '../motion'
 
 /**
  * The ArchiTECH mark, drawn as a construction drawing: its own outline and blade (the paths of the
@@ -37,19 +36,21 @@ export function MarkDrawing() {
   )
 }
 
-export interface SpecItem { value: number; label: string }
+export interface TitleBlockCount { value: number; label: string }
 
-/** The catalogue in numbers, set out as one chain of dimensions. Every value comes from the catalogue data. */
-export function SpecChain({ items }: { items: SpecItem[] }) {
+/**
+ * The cover sheet's title block: the project, the counts in the set, who drew it and the sheet number.
+ * It stands where a landing page would put a row of big numbers. Every count comes from the catalogue data.
+ */
+export function TitleBlock({ counts }: { counts: TitleBlockCount[] }) {
   return (
-    <dl className="spec-chain" data-reveal>
-      {items.map((item, index) => (
-        <div className="spec-seg" key={item.label} style={{ '--i': index } as React.CSSProperties}>
-          <dt>{item.label}</dt>
-          <dd><CountUp to={item.value} /></dd>
-          <span className="spec-dim" aria-hidden="true" />
-        </div>
+    <dl className="title-block">
+      <div className="tb-project"><dt>Project</dt><dd>ArchiTECH Automation</dd></div>
+      {counts.map((item) => (
+        <div className="tb-n" key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>
       ))}
+      <div className="tb-by"><dt>Designed and built by</dt><dd>Navneet Singh, architect, New Delhi</dd></div>
+      <div className="tb-sheet"><dt>Sheet</dt><dd>A-000</dd></div>
     </dl>
   )
 }
