@@ -5,10 +5,12 @@ import { PRODUCTS, REVIT_TOOLS, STATS, productBySlug } from '../data/catalog'
 import { SUITES } from '../data/suites'
 import { MailFallback } from '../components/mailFallback'
 import { CONTACT } from '../data/contact'
-import type { Product } from '../data/types'
 import { DialogGallery } from '../components/DialogGallery'
-import { dialogAlt, thumbProps } from '../components/dialogImage'
+import { dialogAlt, imageProps, leadShot, thumbProps } from '../components/dialogImage'
 import { FEATURED_TOOLS } from '../data/featured'
+import { MarkDrawing } from '../components/blueprint/Blueprint'
+import { ConnectorFlow } from '../components/blueprint/ConnectorFlow'
+import { useReveal } from '../components/blueprint/useReveal'
 
 /** A floor plan that draws itself behind the live dialog. Decorative. */
 function BlueprintLines() {
@@ -83,47 +85,72 @@ const RIBBON = (['folio', 'forge', 'sentinel'] as const).map((id) => {
   const groups = RIBBON_GROUPS[id].map((group) => ({ ...group, panels: group.panels.map((name) => panels.find((p) => p.panel === name)!) }))
   return { suite, groups, count: STATS.suiteTools(id) }
 })
-/** Each suite is pictured by the main window of one of its tools. */
-const SUITE_SHOTS: Record<string, Product> = {
-  folio: productBySlug('sheet-manager')!,
-  forge: productBySlug('parameter-manager')!,
-  sentinel: productBySlug('warnings-inspector')!,
-}
 const SUITE_TASKS: Record<string, string> = {
   folio: 'Views, sheets, annotation and publishing.',
   forge: 'Rooms, finishes, parameters and Scan-to-BIM.',
   sentinel: 'Warnings, BEP checks and model cleanup.',
 }
 
-/** The three Revit suites as a schedule: one column each, every tool listed under its ribbon group. */
+/**
+ * The three Revit suites as one panel: pick a suite, then a ribbon group; pointing at (or focusing) a tool shows
+ * its real main window, its own one-line summary and how many windows it opens. Every link stays a real link.
+ */
 function Suites() {
+  const [suiteIndex, setSuiteIndex] = useState(0)
+  const [groupIndex, setGroupIndex] = useState(0)
+  const { suite, groups, count } = RIBBON[suiteIndex]
+  const tools = groups[groupIndex].panels.flatMap(({ tools }) => tools)
+  const [toolSlug, setToolSlug] = useState(tools[0].slug)
+  const tool = REVIT_TOOLS.find((t) => t.slug === toolSlug) ?? tools[0]
+  const shot = leadShot(tool.dialogs) ?? tool.dialogs[0]
+  const windows = new Set(tool.dialogs.map((d) => d.id)).size
+  const pickSuite = (index: number) => {
+    setSuiteIndex(index)
+    setGroupIndex(0)
+    setToolSlug(RIBBON[index].groups[0].panels[0].tools[0].slug)
+  }
+  const pickGroup = (index: number) => {
+    setGroupIndex(index)
+    setToolSlug(groups[index].panels[0].tools[0].slug)
+  }
   return (
-    <div className="suite-cols">
-      {RIBBON.map(({ suite, groups, count }) => {
-        const shot = SUITE_SHOTS[suite.id]
-        return (
-          <article className="suite-col" key={suite.id} aria-labelledby={'suite-' + suite.id}>
-            <Link className="suite-shot" to={'/plugins?suite=' + suite.id} tabIndex={-1} aria-hidden="true">
-              <img {...thumbProps(shot.dialogs[0].dark)} alt="" loading="lazy" decoding="async" />
-            </Link>
-            <h3 className="suite-title" id={'suite-' + suite.id}><strong>{suite.name}</strong><span><b>{count}</b> add-ins</span></h3>
-            <p className="suite-focus">{SUITE_TASKS[suite.id]}</p>
-            <ul className="suite-groups">
-              {groups.map((group) => (
-                <li key={group.name}>
-                  <h3>{group.name}</h3>
-                  <ul>
-                    {group.panels.flatMap(({ tools }) => tools).map((tool) => (
-                      <li key={tool.slug}><Link to={'/plugins/' + tool.slug}>{tool.name}</Link></li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-            <Link className="suite-all" to={'/plugins?suite=' + suite.id}>All {count} {suite.short} add-ins</Link>
-          </article>
-        )
-      })}
+    <div className="explorer" style={{ '--suite': `var(--suite-${suite.id})` } as React.CSSProperties}>
+      <div className="explorer-suites" role="group" aria-label="Suites">
+        {RIBBON.map(({ suite: s, count: c }, index) => (
+          <button type="button" key={s.id} aria-pressed={index === suiteIndex} onClick={() => pickSuite(index)} style={{ '--suite': `var(--suite-${s.id})` } as React.CSSProperties}>
+            <strong>{s.name}</strong><span><b>{c}</b> add-ins</span><small>{SUITE_TASKS[s.id]}</small>
+          </button>
+        ))}
+      </div>
+      <div className="explorer-body">
+        <div className="explorer-pick">
+          <div className="explorer-groups" role="group" aria-label={suite.name + ' ribbon groups'}>
+            {groups.map((group, index) => (
+              <button type="button" key={group.name} aria-pressed={index === groupIndex} onClick={() => pickGroup(index)}>{group.name}</button>
+            ))}
+          </div>
+          <ul className="explorer-tools" key={suite.id + groupIndex}>
+            {tools.map((t, index) => (
+              <li key={t.slug} style={{ '--i': index } as React.CSSProperties}>
+                <Link to={'/plugins/' + t.slug} aria-current={t.slug === tool.slug ? 'true' : undefined}
+                  onPointerEnter={() => setToolSlug(t.slug)} onFocus={() => setToolSlug(t.slug)}>{t.name}</Link>
+              </li>
+            ))}
+          </ul>
+          <Link className="suite-all" to={'/plugins?suite=' + suite.id}>All {count} {suite.short} add-ins</Link>
+        </div>
+        <figure className="explorer-preview" aria-live="polite">
+          <div className="explorer-window-bar" aria-hidden="true"><span>{suite.name}</span><i>›</i><span>{tool.panel}</span><em>{windows} {windows === 1 ? 'window' : 'windows'}</em></div>
+          <div className="explorer-shot" key={tool.slug}>
+            <img {...imageProps(shot.dark, 900)} alt={dialogAlt(tool, shot)} decoding="async" />
+          </div>
+          <figcaption key={'c' + tool.slug}>
+            <strong>{tool.name}</strong>
+            <span>{tool.tagline}</span>
+            <span className="explorer-links"><Link to={'/plugins/' + tool.slug}>Product page</Link>{tool.demo && <Link to={'/demos/' + tool.demo}>See its {windows} {windows === 1 ? 'window' : 'windows'}</Link>}</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   )
 }
@@ -167,6 +194,7 @@ const DESKTOP = [
 
 export default function HomeSections() {
   const { hash } = useLocation()
+  useReveal()
   useEffect(() => {
     if (!hash) return
     const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView())
@@ -176,21 +204,21 @@ export default function HomeSections() {
     <>
       <section className="try" data-continuity-bg="paper-2" aria-labelledby="try-title">
         <div className="wrap-wide">
-          <div className="split-head">
+          <div className="split-head" data-reveal>
             <h2 id="try-title">Look inside one tool</h2>
             <p>Step through the real windows of one tool from each suite, exactly as they open in Revit.</p>
           </div>
-          <LiveStage />
+          <div data-reveal><LiveStage /></div>
         </div>
       </section>
 
       <section className="suites" data-continuity-bg="paper" aria-labelledby="suites-title">
         <div className="wrap">
-          <div className="split-head">
+          <div className="split-head" data-reveal>
             <h2 id="suites-title">Three suites, one ribbon</h2>
             <p>{STATS.revitTools} Revit add-ins on one ribbon, in three suites: one for documents, one for the model and its data, one for checking it.</p>
           </div>
-          <Suites />
+          <div data-reveal><Suites /></div>
         </div>
       </section>
 
@@ -198,10 +226,11 @@ export default function HomeSections() {
 
       <section className="home-desktop" data-continuity-bg="paper" aria-labelledby="home-desktop-title">
         <div className="wrap">
-          <div className="split-head">
+          <div className="split-head" data-reveal>
             <h2 id="home-desktop-title">AI and desktop apps</h2>
             <p>I3D turns a photo or a mesh into a Revit family, the Assistant answers questions about the open model and plans the change, and the MCP Connector lets AI apps such as Claude work in Revit, Rhino, SketchUp, AutoCAD and Blender, with every change shown to you first.</p>
           </div>
+          <ConnectorFlow hostSlugs={new Set(PRODUCTS.map((p) => p.slug))} />
           <div className="home-desktop-grid">
             {DESKTOP.map((d) => (
               <article key={d.slug}>
@@ -215,7 +244,8 @@ export default function HomeSections() {
       </section>
 
       <section className="ah-contact" data-continuity-bg="paper">
-        <div className="wrap ah-contact-grid">
+        <MarkDrawing />
+        <div className="wrap ah-contact-grid" data-reveal>
           <h2>An architect who can also build the tools</h2>
           <div>
             <p>If your team needs someone who designs, documents, models, renders and automates, I would like to hear from you.</p>

@@ -1,4 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { DraftField } from '../components/blueprint/DraftField'
+import { SpecChain } from '../components/blueprint/Blueprint'
+import { STATS } from '../data/catalog'
 import { Link } from 'react-router-dom'
 import { asset } from '../components/Brand'
 import { dialogAlt, imageProps } from '../components/dialogImage'
@@ -48,10 +51,35 @@ function ResultLoop() {
   )
 }
 
+/** The result tilts and its sheets part a little with the pointer, so the hero has depth. Fine pointers only. */
+function useHeroDepth(ref: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const hero = ref.current
+    if (!hero || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    const move = (event: PointerEvent) => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const box = hero.getBoundingClientRect()
+        hero.style.setProperty('--hx', ((event.clientX - box.left) / box.width - .5).toFixed(3))
+        hero.style.setProperty('--hy', ((event.clientY - box.top) / box.height - .5).toFixed(3))
+      })
+    }
+    const leave = () => { hero.style.setProperty('--hx', '0'); hero.style.setProperty('--hy', '0') }
+    hero.addEventListener('pointermove', move)
+    hero.addEventListener('pointerleave', leave)
+    return () => { hero.removeEventListener('pointermove', move); hero.removeEventListener('pointerleave', leave); cancelAnimationFrame(frame) }
+  }, [ref])
+}
+
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null)
+  useHeroDepth(heroRef)
   return (
     <div className="automation-home">
-      <section className="ah" data-continuity-bg="paper">
+      <section className="ah" data-continuity-bg="paper" ref={heroRef}>
+        <DraftField hostRef={heroRef} />
         <div className="wrap-wide ah-grid">
           <div className="ah-copy">
             <h1><span>Tools that finish</span> <span>the drawing set</span></h1>
@@ -64,6 +92,18 @@ export default function Home() {
             <p className="ah-try">Also live in your browser: <Link to="/plugins/architech-assistant#try-demo">the Assistant</Link> and <Link to="/plugins/revit-mcp#try-demo">the MCP Connector</Link>.</p>
           </div>
           <ResultLoop />
+        </div>
+        <p className="draft-hint" aria-hidden="true">Drag on the grid to draw a wall</p>
+      </section>
+
+      <section className="ah-spec" data-continuity-bg="paper" aria-label="The catalogue in numbers">
+        <div className="wrap-wide">
+          <SpecChain items={[
+            { value: counts.revitTools, label: 'Revit add-ins' },
+            { value: STATS.dialogs, label: 'dialogs, as built' },
+            { value: counts.connectors, label: 'AI connectors' },
+            { value: counts.products, label: 'products in the catalogue' },
+          ]} />
         </div>
       </section>
 

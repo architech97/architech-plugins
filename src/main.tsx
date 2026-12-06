@@ -9,6 +9,8 @@ import './styles/continuity.css'
 import './styles/refine.css'
 import './styles/pill.css'
 import { App } from './App'
+// Loaded after every page stylesheet: the Automation colourway overrides their tokens.
+import './styles/blueprint.css'
 
 // GitHub Pages serves 404.html for deep links; it stores the path and redirects here.
 const redirect = sessionStorage.getItem('spa-redirect')
