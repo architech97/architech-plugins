@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { ListFilter, Search, X } from 'lucide-react'
 import { useDeferredSearchParams } from '../components/useDeferredSearch'
 import { PRODUCTS, STATS, searchText } from '../data/catalog'
@@ -142,7 +141,6 @@ export default function Catalog() {
                 <h2 id="catalog-result-title">{selectedTask?.label ?? 'All products'}</h2>
                 <p className="muted" role="status">{results.length} of {PRODUCTS.length} tools</p>
               </div>
-              <Link to="/demos#sample-project">Follow one drawing set</Link>
             </div>
             {results.length === 0 ? (
               <div className="glass empty-state">

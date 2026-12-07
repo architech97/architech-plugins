@@ -20,10 +20,6 @@ const STATIC: Record<string, PageMeta> = {
     title: 'All tools' + SUFFIX,
     description: `All ${counts.products} products, sorted by the job each one does. ${counts.catalogue}.`,
   },
-  demos: {
-    title: 'Dialog gallery' + SUFFIX,
-    description: `Dialog gallery of ${counts.productsWithDialogs} products with real windows, grouped by the job each tool does. ${counts.awaitingDialogNote}`,
-  },
   connect: {
     title: 'Get in touch' + SUFFIX,
     description: 'Get in touch with Navneet Singh about a role, a project, or one of his tools.',
@@ -42,7 +38,7 @@ const STATIC: Record<string, PageMeta> = {
   },
 }
 
-/** Title and description for one route. Plugin pages and their dialog pages never share either string. */
+/** Title and description for one route. Plugin pages never share either string. */
 export function pageMeta(route: string): PageMeta {
   const path = route.replace(/^\/+|\/+$/g, '')
   if (!path) return home
@@ -56,16 +52,6 @@ export function pageMeta(route: string): PageMeta {
     return {
       title: `${plugin.name}${SUFFIX}`,
       description: `${plugin.name}. ${plugin.tagline}${live}`,
-    }
-  }
-
-  const demoId = path.startsWith('demos/') ? path.slice('demos/'.length) : ''
-  const demo = demoId ? PAGES.find((page) => page.demo === demoId) : undefined
-  if (demo) {
-    const pictures = demo.windows === 1 ? '1 picture' : `${demo.windows} pictures`
-    return {
-      title: `${demo.name} dialogs${SUFFIX}`,
-      description: `${demo.name} dialogs: ${pictures} of its windows as built. ${demo.tagline}`,
     }
   }
 

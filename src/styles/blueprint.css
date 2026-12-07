@@ -12,7 +12,7 @@
   --ink: #151515; --ink-2: #4a4a46; --on-dark: #f5f5f1; --on-dark-2: #c9c9c2;
   --brass: #151515; --brass-ink: #151515; --blueprint: #151515; --blue-ink: #151515;
   --focus: #c42b1f; --focus-dark: #ff8a7f;
-  --logo-ink: #151515; --logo-accent: #c42b1f;
+  --logo-ink: #151515; --logo-accent: #7b9be6;   /* the ArchiTECH logo stays in its own blue */
 
   /* site.css tokens */
   --bg: #f5f5f1; --panel: #ffffff; --panel-2: #e9e9e3;
@@ -63,7 +63,7 @@ h3 { font-family: var(--sans); }
 .btn, .demo-button, .home-secondary, .automation-home .btn-ghost { border-radius: 0; }
 
 /* The pill keeps the site's shape, as a white strip of bond with an ink edge. */
-.automation-pill, .automation-pill.is-dark { color: var(--ink); --logo-ink: #151515; --logo-accent: #c42b1f; }
+.automation-pill, .automation-pill.is-dark { color: var(--ink); --logo-ink: #151515; --logo-accent: #7b9be6; }
 .automation-pill .navglass, .automation-pill .pill-menu,
 .automation-pill.is-dark .navglass, .automation-pill.is-dark .pill-menu {
   background: rgba(245, 245, 241, .94);

@@ -102,7 +102,7 @@ export default function Coverage() {
                 return (
                   <tr key={r.slug + i} className={first ? 'first' : ''}>
                     <td>{first && r.suite}</td>
-                    <th scope="row">{first && <Link to={r.demo ? '/demos/' + r.demo : '/plugins/' + r.slug}>{r.tool}</Link>}</th>
+                    <th scope="row">{first && <Link to={'/plugins/' + r.slug}>{r.tool}</Link>}</th>
                     <td>{r.dialog}{r.state && <small>{r.state}</small>}</td>
                     <td>{r.kind}</td>
                     <td><span className={r.gap ? 'gap' : ''}>{r.source}</span></td>

@@ -4,7 +4,6 @@ import { Layout } from './components/Layout'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
 import Product from './pages/Product'
-import Demos from './pages/Demos'
 import Connect from './pages/Connect'
 import Coverage from './pages/Coverage'
 import NotFound from './pages/NotFound'
@@ -26,8 +25,6 @@ export function App() {
         <Route index element={<Home />} />
         <Route path="plugins" element={<Catalog />} />
         <Route path="plugins/:slug" element={<Product />} />
-        <Route path="demos" element={<Demos />} />
-        <Route path="demos/:id" element={<Demos />} />
         <Route path="connect" element={<Connect />} />
         <Route path="coverage" element={<Coverage />} />
         <Route path="pricing" element={<LegacyConnect />} />

@@ -115,7 +115,6 @@ export function ProductCard({ p, deferImage = false }: { p: Product; deferImage?
         </ul>
       </div>
       <div className="product-card-actions">
-        {p.demo && <Link to={'/demos/' + p.demo} aria-label={p.name + ' dialogs'}>See dialogs</Link>}
         <Link to={productPath} aria-label={p.name + ' product details'}>Details</Link>
       </div>
     </article>

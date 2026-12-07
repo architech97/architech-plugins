@@ -95,24 +95,17 @@ const staticRoutes: Plugin = {
         return `<link rel="preload" as="image" fetchpriority="${priority}" href="${rooted(preload.href)}"${srcSet}${sizes} />`
       }
       const productBySlug = (slug: string) => PRODUCTS.find((product) => product.slug === slug)
-      const productByDemo = (demo: string) => PRODUCTS.find((product) => product.demo === demo)
       const preloadFor = (route: string) => {
         // The home sentence is the largest paint. The dialog picture follows it.
         if (!route) return link(images.imagePreload(hero.dark, 420, HERO_SIZES), 'low')
-        if (route === 'demos') {
-          const product = productBySlug('room-to-finishes') ?? PRODUCTS.find((item) => item.dialogs.length)
-          return product ? link({ href: images.thumbProps(product.dialogs[0].dark).src }) : ''
-        }
         const plugin = route.startsWith('plugins/') ? productBySlug(route.slice('plugins/'.length)) : undefined
-        const demo = route.startsWith('demos/') ? productByDemo(route.slice('demos/'.length)) : undefined
-        const shot = images.leadShot((plugin ?? demo)?.dialogs ?? [])
+        const shot = images.leadShot(plugin?.dialogs ?? [])
         return shot ? link(images.imagePreload(shot.dark)) : ''
       }
 
-      const routes = new Set(['demos', 'plugins', 'connect', 'coverage', 'pricing', 'custom-development'])
+      const routes = new Set(['plugins', 'connect', 'coverage', 'pricing', 'custom-development'])
       for (const product of PRODUCTS) {
         routes.add(`plugins/${product.slug}`)
-        if (product.demo) routes.add(`demos/${product.demo}`)
       }
       metaCheck.assertUniqueMeta(['', ...routes])
       this.emitFile({ type: 'asset', fileName: 'stats.json', source: JSON.stringify(metaCheck.publishedStats(), null, 2) + '\n' })

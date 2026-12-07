@@ -11,11 +11,11 @@ import { CONTACT } from '../data/contact'
  * The five things on this page, as a plain index under the hero. It is the page's own navigation.
  */
 export const SHEET_INDEX = [
-  { id: 'revit-addins', name: 'Revit add-ins' },
+  { id: 'software', name: 'ArchiTECH Software' },
+  { id: 'i3d', name: 'ArchiTECH I3D' },
   { id: 'mcp', name: 'ArchiTECH MCP' },
   { id: 'assistant', name: 'ArchiTECH Assistant' },
-  { id: 'i3d', name: 'ArchiTECH I3D' },
-  { id: 'software', name: 'ArchiTECH Software' },
+  { id: 'revit-addins', name: 'ArchiTECH Revit add-ins' },
 ] as const
 
 export function SheetIndex({ notes }: { notes: Record<string, string> }) {
@@ -150,7 +150,7 @@ export function AssistantShowcase() {
 
 export function I3dShowcase() {
   return (
-    <section className="showcase" id="i3d" data-continuity-bg="paper-2" aria-labelledby="i3d-title">
+    <section className="showcase" id="i3d" data-continuity-bg="paper" aria-labelledby="i3d-title">
       <div className="wrap-wide">
         <SheetHead id="i3d" title="ArchiTECH I3D">
           <p>One product photo in, a sized and textured 3D model out, on your own computer. It goes into Revit as a native family, or out to CAD formats.</p>
@@ -188,7 +188,7 @@ export function SoftwareShowcase() {
     }
   }
   return (
-    <section className="showcase software" id="software" data-continuity-bg="paper" aria-labelledby="software-title">
+    <section className="showcase software" id="software" data-continuity-bg="paper-2" aria-labelledby="software-title">
       <div className="wrap-wide">
         <SheetHead id="software" title="ArchiTECH Software">
           <p>{SUITE_COUNT} Windows apps for the rest of an architect’s day: drafting and BIM, coordination, images, film, documents and accounts. One launcher installs, updates and opens them all.</p>

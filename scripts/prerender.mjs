@@ -109,7 +109,6 @@ function kindOf(product) {
 const STATIC_TITLES = {
   '': 'Tools that finish the drawing set',
   plugins: 'Every tool I have built, by task',
-  demos: 'Every dialog, as built',
   connect: 'Get in touch',
   coverage: 'How the pictures were made',
   pricing: 'Discuss a tool',
@@ -171,7 +170,6 @@ try {
   const { pageMeta } = await server.ssrLoadModule('/src/data/pageMeta.ts')
   const { PRODUCTS } = await server.ssrLoadModule('/src/data/catalog.ts')
   const bySlug = new Map(PRODUCTS.map((product) => [product.slug, product]))
-  const byDemo = new Map(PRODUCTS.filter((product) => product.demo).map((product) => [product.demo, product]))
   const featured = bySlug.get('sheet-export')
 
   let pages = 0
@@ -191,14 +189,12 @@ try {
 
     const info = pageMeta(route)
     const product = route.startsWith('plugins/') ? bySlug.get(route.slice('plugins/'.length))
-      : route.startsWith('demos/') ? byDemo.get(route.slice('demos/'.length))
       : undefined
-    const indexShot = !route || route === 'plugins' || route === 'demos'
+    const indexShot = !route || route === 'plugins'
     const shot = indexShot ? leadOf(featured) : leadOf(product)
     const imagePath = shot ? join(publicDir, shot.dark[0]) : undefined
-    const title = STATIC_TITLES[route] ?? (route.startsWith('demos/') ? `${product?.name ?? 'Dialogs'} dialogs` : product?.name ?? info.title)
-    const kicker = route.startsWith('demos/') ? 'Dialogs'
-      : product && !product.dialogs.length ? 'Dialog capture coming'
+    const title = STATIC_TITLES[route] ?? (product?.name ?? info.title)
+    const kicker = product && !product.dialogs.length ? 'Dialog capture coming'
       : product ? kindOf(product)
       : route === 'coverage' ? 'Pictures'
       : route === 'connect' || route === 'pricing' || route === 'custom-development' ? 'Contact'

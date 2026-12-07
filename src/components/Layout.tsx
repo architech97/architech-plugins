@@ -14,7 +14,6 @@ const designUrl = '/design/'
 const SECTIONS = [
   { to: '/', label: 'Overview' },
   { to: '/plugins', label: 'All tools' },
-  { to: '/demos', label: 'Dialog gallery' },
   { to: '/connect', label: 'Get in touch' },
 ]
 
@@ -24,9 +23,7 @@ export function Layout() {
   const { chromeRef, dialogRef, menuButtonRef, menuOpen, hidden, isDark, showBackToTop, openMenu, closeMenu } = useChromeNavigation(pathname)
   const route = pathname.replace(/\/+$/, '')
   const tool = route.startsWith('/plugins/') ? pages.find((page) => page.slug === route.slice('/plugins/'.length)) : undefined
-  const demo = route.startsWith('/demos/') ? pages.find((page) => page.demo === route.slice('/demos/'.length)) : undefined
-  const breadcrumb = tool ? { to: '/plugins', section: 'All tools', name: tool.name }
-    : demo ? { to: '/demos', section: 'Dialog gallery', name: demo.name } : undefined
+  const breadcrumb = tool ? { to: '/plugins', section: 'All tools', name: tool.name } : undefined
   const siteLinks = <>
     <a href={homeUrl}>Home</a>
     <a href={designUrl} data-division="design">Design</a>
@@ -137,7 +134,6 @@ function Footer() {
           <a href={homeUrl}>Home</a>
           <a href={designUrl}>Design portfolio</a>
           <Link to="/">Automation</Link>
-          <Link to="/demos">Dialog gallery</Link>
           <Link to="/connect">Get in touch</Link>
           <a href="/privacy/">Privacy</a>
           <Link to="/coverage">How the pictures were made</Link>
