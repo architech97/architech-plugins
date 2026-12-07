@@ -101,6 +101,11 @@ export function Layout() {
         </dialog>
       </div>
       <main id="main" tabIndex={-1}><div key={pathname} className="route-in"><Outlet /></div></main>
+      {/* The sheet border with its zone marks, as on a plotted drawing (shown on wide screens only). */}
+      <div className="sheet-frame" aria-hidden="true">
+        <ol className="sheet-zones is-top">{['1', '2', '3', '4', '5', '6', '7', '8'].map((z) => <li key={z}>{z}</li>)}</ol>
+        <ol className="sheet-zones is-side">{['A', 'B', 'C', 'D', 'E', 'F'].map((z) => <li key={z}>{z}</li>)}</ol>
+      </div>
       <Footer />
       <a className="ax-back-top" href="#top" aria-label="Back to top" hidden={!showBackToTop}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m6 11 6-6 6 6M12 5v14" /></svg>
@@ -145,6 +150,7 @@ function Footer() {
           <Link to="/plugins/architech-i3d">ArchiTECH I3D</Link>
           <Link to="/plugins/architech-assistant">ArchiTECH Assistant</Link>
           <Link to="/plugins?suite=ai">ArchiTECH MCP Connector</Link>
+          <Link to="/#software">ArchiTECH Software</Link>
         </div>
       </div>
       <div className="ax-foot-base">

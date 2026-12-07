@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
+<title id="title">ArchiTECH Sketch app icon</title>
+<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
+<g id="symbol" transform="translate(3.87 3.13) scale(0.8791)"><path d="M13 33 31 23l20 10-19 10-19-10Z M13 33v10l19 10 19-10V33M32 43v10" fill="none" stroke="#7FDDD7" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 34V12m-7 7 7-7 7 7" fill="none" stroke="#F1EFEA" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
+<title id="title">ArchiTECH Launcher app icon</title>
+<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
+<g id="symbol" transform="translate(0.78 0.97) scale(0.9756)"><path fill="#75E2D7" d="m32 11 19 19h-9l-6-6v17h-8V24l-6 6h-9z"/><path fill="#F1EFEA" d="M13 38h7v7h24v-7h7v10a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z"/></g>
+</svg>

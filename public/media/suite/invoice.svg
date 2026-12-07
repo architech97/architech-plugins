@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
+<title id="title">ArchiTECH Invoice app icon</title>
+<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
+<g id="symbol" transform="translate(2.23 2.40) scale(0.9302)"><path fill="#FFC779" fill-rule="evenodd" d="M17 10h30v43l-6-5-6 5-6-5-6 5-6-5zm6 10v5h18v-5zm0 9v4h12v-4z"/><path fill="#F1EFEA" d="M32 38h9v6h-9z"/></g>
+</svg>

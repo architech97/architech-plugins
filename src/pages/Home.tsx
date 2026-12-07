@@ -1,7 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { DraftField } from '../components/blueprint/DraftField'
-import { TitleBlock } from '../components/blueprint/Blueprint'
-import { STATS } from '../data/catalog'
 import { Link } from 'react-router-dom'
 import { asset } from '../components/Brand'
 import { dialogAlt, imageProps } from '../components/dialogImage'
@@ -11,6 +8,8 @@ import { FEATURED_TOOLS, HERO_SIZES } from '../data/featured'
 import hero from '../data/hero.generated.json'
 import type { DialogShot } from '../data/types'
 import HomeSections from './HomeSections'
+import { SheetIndex } from './HomeProducts'
+import { SUITE_COUNT } from '../data/suite'
 import './home.css'
 
 const SHEETS = [
@@ -52,11 +51,9 @@ function ResultLoop() {
 }
 
 export default function Home() {
-  const heroRef = useRef<HTMLElement>(null)
   return (
     <div className="automation-home">
-      <section className="ah" data-continuity-bg="paper" ref={heroRef}>
-        <DraftField hostRef={heroRef} />
+      <section className="ah" data-continuity-bg="paper">
         <div className="wrap-wide ah-grid">
           <div className="ah-copy">
             <h1>Tools that finish the drawing set</h1>
@@ -71,14 +68,14 @@ export default function Home() {
           <ResultLoop />
         </div>
         <div className="wrap-wide">
-          <TitleBlock counts={[
-            { value: counts.revitTools, label: 'Revit add-ins' },
-            { value: STATS.dialogs, label: 'Dialogs, as built' },
-            { value: counts.connectors, label: 'AI connectors' },
-            { value: counts.products, label: 'Products' },
-          ]} />
+          <SheetIndex notes={{
+            'revit-addins': `${counts.revitTools} tools, three suites`,
+            mcp: 'AI apps in five design apps',
+            assistant: 'A chat that knows your model',
+            i3d: 'Photo to Revit family',
+            software: `${SUITE_COUNT} Windows apps`,
+          }} />
         </div>
-        <p className="draft-hint" aria-hidden="true">Drag on the grid to draw a wall</p>
       </section>
 
       <HomeSections />

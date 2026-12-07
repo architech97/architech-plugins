@@ -39,7 +39,7 @@ export function DraftField({ hostRef }: { hostRef: React.RefObject<HTMLElement |
     if (!ctx) return
     const css = getComputedStyle(document.documentElement)
     const token = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
-    const BP = token('--bp', '#7b9be6'), HI = token('--bp-hi', '#a9c1f5'), INK = token('--ink', '#eef1f7')
+    const BP = token('--bp', '#7b9be6'), HI = token('--bp-hi', '#a3b5cc'), INK = token('--ink', '#eef1f7')
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const fine = matchMedia('(pointer: fine)').matches
 

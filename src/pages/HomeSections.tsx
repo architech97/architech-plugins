@@ -9,7 +9,7 @@ import { DialogGallery } from '../components/DialogGallery'
 import { dialogAlt, imageProps, leadShot, thumbProps } from '../components/dialogImage'
 import { FEATURED_TOOLS } from '../data/featured'
 import { MarkDrawing } from '../components/blueprint/Blueprint'
-import { ConnectorFlow } from '../components/blueprint/ConnectorFlow'
+import { AssistantShowcase, DemoClip, I3dShowcase, McpShowcase, SheetHead, SoftwareShowcase } from './HomeProducts'
 
 /** A floor plan that draws itself behind the live dialog. Decorative. */
 function BlueprintLines() {
@@ -180,17 +180,6 @@ function DialogWall() {
   )
 }
 
-const DESKTOP = [
-  { slug: 'architech-i3d', kind: 'Desktop app', task: 'Turn a product photo into a sized, textured Revit family, on your own computer' },
-  { slug: 'architech-assistant', kind: 'Desktop app', task: 'Ask about the open model, find the right tool and plan the change' },
-  { slug: 'revit-mcp', name: 'ArchiTECH MCP Connector', kind: 'Revit, Rhino, SketchUp, AutoCAD, Blender', task: 'Connect Claude, Codex or Cursor to Revit, Rhino, SketchUp, AutoCAD and Blender, with every change shown first' },
-].map((item) => {
-  const product = productBySlug(item.slug)!
-  // The first full window, not a cropped capture strip.
-  const shot = product.dialogs.find((d) => d.dark[2] > 300) ?? product.dialogs[0]
-  return { ...item, name: item.name ?? product.name, product, shot, count: new Set(product.dialogs.map((d) => d.id)).size }
-})
-
 export default function HomeSections() {
   const { hash } = useLocation()
   useEffect(() => {
@@ -200,21 +189,29 @@ export default function HomeSections() {
   }, [hash])
   return (
     <>
-      <section className="try" data-continuity-bg="paper-2" aria-labelledby="try-title">
+      <section className="try" id="revit-addins" data-continuity-bg="paper-2" aria-labelledby="revit-addins-title">
         <div className="wrap-wide">
+          <SheetHead id="revit-addins" title="Revit add-ins">
+            <p>{STATS.revitTools} add-ins on one Revit ribbon, in three suites: documents, the model and its data, and checking it. Every window below is the real one.</p>
+            <div className="showcase-actions"><Link className="btn btn-primary" to="/plugins">Browse the catalogue</Link></div>
+          </SheetHead>
+          <div className="addin-clips">
+            <DemoClip name="revit-sheet-manager" label="Screen recording: Sheet Manager opened from the Arch Folio tab in Revit, filtering sheets and stepping through its tools" caption="Sheet Manager, opened from the Arch Folio tab on a sample project." />
+            <DemoClip name="revit-sheet-export" label="Screen recording: Sheet Export stepping from selection to formats to the export list for 57 sheets" caption="Sheet Export, from selection to the list of files it will write." />
+          </div>
           <div className="split-head">
-            <h2 id="try-title">Look inside one tool</h2>
+            <h3 className="sub-head">Look inside one tool</h3>
             <p>Step through the real windows of one tool from each suite, exactly as they open in Revit.</p>
           </div>
           <LiveStage />
         </div>
       </section>
 
-      <section className="suites" data-continuity-bg="paper" aria-labelledby="suites-title">
+      <section className="suites" data-continuity-bg="paper" aria-label="The three Revit suites">
         <div className="wrap">
           <div className="split-head">
-            <h2 id="suites-title">Three suites, one ribbon</h2>
-            <p>{STATS.revitTools} Revit add-ins on one ribbon, in three suites: one for documents, one for the model and its data, one for checking it.</p>
+            <h3 className="sub-head">Three suites, one ribbon</h3>
+            <p>Pick a suite, then a tool, to see the window it opens.</p>
           </div>
           <Suites />
         </div>
@@ -222,24 +219,10 @@ export default function HomeSections() {
 
       <div className="wall-band" data-continuity-bg="paper"><DialogWall /></div>
 
-      <section className="home-desktop" data-continuity-bg="paper" aria-labelledby="home-desktop-title">
-        <div className="wrap">
-          <div className="split-head">
-            <h2 id="home-desktop-title">AI and desktop apps</h2>
-            <p>I3D turns a photo or a mesh into a Revit family, the Assistant answers questions about the open model and plans the change, and the MCP Connector lets AI apps such as Claude work in Revit, Rhino, SketchUp, AutoCAD and Blender, with every change shown to you first.</p>
-          </div>
-          <ConnectorFlow hostSlugs={new Set(PRODUCTS.map((p) => p.slug))} />
-          <div className="home-desktop-grid">
-            {DESKTOP.map((d) => (
-              <article key={d.slug}>
-                <img {...thumbProps(d.shot.dark)} alt={dialogAlt(d.product, d.shot)} loading="lazy" decoding="async" />
-                <div><h3>{d.name}</h3><p className="product-kind">{d.kind}</p><p className="home-desktop-task">{d.task}</p>
-                  <Link to={'/plugins/' + d.slug + '#try-demo'}>Try the demo</Link></div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <McpShowcase />
+      <AssistantShowcase />
+      <I3dShowcase />
+      <SoftwareShowcase />
 
       <section className="ah-contact" data-continuity-bg="paper">
         <MarkDrawing />

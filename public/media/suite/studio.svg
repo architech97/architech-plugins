@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
+<title id="title">ArchiTECH Studio app icon</title>
+<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
+<g id="symbol" transform="translate(2.70 2.40) scale(0.9302)"><path fill="#BDB0FF" d="M29 11l5.5 13.5L48 30l-13.5 5.5L29 52l-5.5-16.5L10 30l13.5-5.5z"/><path fill="#F1EFEA" d="m47 12 6 6-6 6-6-6z"/></g>
+</svg>

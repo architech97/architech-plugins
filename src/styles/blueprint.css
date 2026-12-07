@@ -1,52 +1,55 @@
-/* Cyanotype: the Automation division printed as a blueprint, in the blue of the ArchiTECH logo.
-   /design/ keeps warm paper, brass and the serif. Automation is the print room: Prussian-blue sheet,
-   white linework, square corners, one sans, and a title block where a template would put a stats row.
-   No glow, no gradients, no scroll fades: things move only when you draw, point or choose.
+/* Issued sheet: the Automation division as a drawing sheet off the plotter.
+   /design/ keeps warm paper, brass and the serif. Automation is the issued set: cool bond, black ink,
+   one sans, and the drafting conventions it is built for: a bordered sheet with zone marks, view titles
+   with their bubble, a title block. The only colour is the reviewer's redline, kept for what is active.
+   Dialog pictures sit on dark plates, the colour of the Revit windows they come from.
    Loaded last, so it re-themes every page through the shared tokens. Continuity colours
    (paper, paper-2, stone) stay six-digit hex: motion.tsx blends them while scrolling. */
 :root {
   /* chrome.css tokens */
-  --paper: #1c4688; --paper-2: #1c4688; --stone: #163a72;
-  --taupe: #3d62a3; --taupe-d: #10295a; --umber: #0d224b; --night: #10295a;
-  --ink: #f5f8fd; --ink-2: #d3def2; --on-dark: #f5f8fd; --on-dark-2: #d3def2;
-  --brass: #f5f8fd; --brass-ink: #f5f8fd; --blueprint: #f5f8fd; --blue-ink: #f5f8fd;
-  --focus: #ffffff; --focus-dark: #ffffff;
-  --logo-ink: #f5f8fd; --logo-accent: #a9c1f5;
+  --paper: #f5f5f1; --paper-2: #e9e9e3; --stone: #e9e9e3;
+  --taupe: #8e8e87; --taupe-d: #1d1e21; --umber: #151515; --night: #1d1e21;
+  --ink: #151515; --ink-2: #4a4a46; --on-dark: #f5f5f1; --on-dark-2: #c9c9c2;
+  --brass: #151515; --brass-ink: #151515; --blueprint: #151515; --blue-ink: #151515;
+  --focus: #c42b1f; --focus-dark: #ff8a7f;
+  --logo-ink: #151515; --logo-accent: #c42b1f;
 
   /* site.css tokens */
-  --bg: #1c4688; --panel: #163a72; --panel-2: #1a427f;
-  --line: #f5f8fd33; --line-strong: #f5f8fd73;
-  --text: #f5f8fd; --text-2: #d3def2; --muted: #a9bde0;
-  --automation-heading: #f5f8fd; --blue: #f5f8fd; --blue-2: #ffffff; --ink-on-accent: #1c4688;
-  --ok: #9be3b8; --warn: #f3d08e; --bad: #ffb3a8;
-  --suite-folio: #f5f8fd; --suite-forge: #bfe3f2; --suite-sentinel: #dcd5fb; --suite-i3d: #cfe0ee; --suite-ai: #e3eafa;
-  --selection: #f5f8fd47; --draft-grid: #f5f8fd14; --spotlight: #f5f8fd14;
-  --warning-text: #f3d08e; --stage-room-text: #a9bde0;
-  --thumb-surface: #163a72; --placeholder-surface: #163a72; --placeholder-grid: #f5f8fd1f;
-  --motion-row-hover: #1f4b90; --motion-field-focus: #f5f8fd2e; --motion-card-glow: transparent;
-  --continuity-shadow: #0a1a3a66;
+  --bg: #f5f5f1; --panel: #ffffff; --panel-2: #e9e9e3;
+  --line: #cfcfc8; --line-strong: #8e8e87;
+  --text: #151515; --text-2: #4a4a46; --muted: #74746e;
+  --automation-heading: #151515; --blue: #151515; --blue-2: #4a4a46; --ink-on-accent: #f5f5f1;
+  --ok: #2f6b45; --warn: #8a5a12; --bad: #c42b1f;
+  --suite-folio: #151515; --suite-forge: #151515; --suite-sentinel: #151515; --suite-i3d: #151515; --suite-ai: #151515;
+  --selection: #c42b1f33; --draft-grid: #1515150f; --spotlight: transparent;
+  --warning-text: #8a5a12; --stage-room-text: #74746e;
+  --thumb-surface: #1d1e21; --placeholder-surface: #e9e9e3; --placeholder-grid: #15151514;
+  --motion-row-hover: #ecece6; --motion-field-focus: #c42b1f24; --motion-card-glow: transparent;
+  --continuity-shadow: #15151522;
   --glass: var(--panel);
-  --shadow: 0 24px 48px -30px #0a1a3acc;
-  --glow: 0 0 0 1px #f5f8fd59;
+  --shadow: 0 18px 36px -24px #15151566;
+  --glow: 0 0 0 1px #151515;
   --font-display: var(--sans);
   --font-serif: var(--sans);
   --serif: "Jost", "Jost Fallback", Arial, sans-serif;
 
   /* home.css tokens */
-  --home-ribbon-paper: #163a72; --home-ribbon-hover: #1f4b90;
-  --home-wall-rule: #f5f8fd33; --home-taupe: #0d224b;
-  --home-night-glass: #10295ae6; --home-stage-tab: #163a72;
-  --home-panel-rule: #f5f8fd33; --home-panel-divider: #f5f8fd24;
+  --home-ribbon-paper: #ffffff; --home-ribbon-hover: #ecece6;
+  --home-wall-rule: #cfcfc8; --home-taupe: #151515;
+  --home-night-glass: #1d1e21e6; --home-stage-tab: #ffffff;
+  --home-panel-rule: #cfcfc8; --home-panel-divider: #e2e2db;
 
-  /* demos.css tokens: the gallery's light surfaces become print-room wells */
-  --library-search-rule: #f5f8fd73; --library-search-paper: #163a72; --library-result-hover: #1f4b90;
-  --library-group-rule: #f5f8fd33; --library-row-hover: #1f4b90; --library-step-paper: #163a72;
-  --library-step-active: #24529b; --library-step-hover: #1f4b90; --library-stage-shadow: #0a1a3a99;
+  /* demos.css tokens */
+  --library-search-rule: #8e8e87; --library-search-paper: #ffffff; --library-result-hover: #ecece6;
+  --library-group-rule: #cfcfc8; --library-row-hover: #ecece6; --library-step-paper: #ffffff;
+  --library-step-active: #e9e9e3; --library-step-hover: #f0f0eb; --library-stage-shadow: #15151533;
 
-  /* Cyanotype-only */
-  --bp: #f5f8fd; --bp-hi: #ffffff; --bp-soft: #f5f8fd14; --bp-rule: #f5f8fd24;
-  --deep: #10295a;
-  color-scheme: dark;
+  /* Sheet-only */
+  --bp: #151515; --bp-hi: #c42b1f; --bp-soft: #1515150d; --bp-rule: #cfcfc8;
+  --deep: #1d1e21;            /* the dark plate under a dialog picture */
+  --redline: #c42b1f;
+  --frame-inset: clamp(8px, 1vw, 14px);
+  color-scheme: light;
 }
 
 body { background: var(--bg); color: var(--text); }
@@ -59,16 +62,18 @@ h3 { font-family: var(--sans); }
 /* Square corners, as drawn. */
 .btn, .demo-button, .home-secondary, .automation-home .btn-ghost { border-radius: 0; }
 
-/* The pill keeps the site's shape, in the print room's deep blue. */
-.automation-pill, .automation-pill.is-dark { color: var(--ink); --logo-ink: #f5f8fd; --logo-accent: #a9c1f5; }
+/* The pill keeps the site's shape, as a white strip of bond with an ink edge. */
+.automation-pill, .automation-pill.is-dark { color: var(--ink); --logo-ink: #151515; --logo-accent: #c42b1f; }
 .automation-pill .navglass, .automation-pill .pill-menu,
 .automation-pill.is-dark .navglass, .automation-pill.is-dark .pill-menu {
-  background: rgba(16, 41, 90, .9);
-  box-shadow: 0 0 0 1px rgba(245, 248, 253, .28), 0 12px 28px -16px rgba(10, 26, 58, .8);
+  background: rgba(245, 245, 241, .94);
+  box-shadow: 0 0 0 1px #151515, 0 10px 24px -18px rgba(21, 21, 21, .5);
 }
-.automation-pill .division-switcher a:hover, .automation-pill .nav-links a:not(.nav-cta):hover { background: rgba(245, 248, 253, .12); }
+.automation-pill .division-switcher a:hover, .automation-pill .nav-links a:not(.nav-cta):hover,
+.automation-pill.is-dark .division-switcher a:hover, .automation-pill.is-dark .nav-links a:not(.nav-cta):hover,
+.automation-pill .nav-toggle:hover, .automation-pill .nav-menu-inner > a:hover { background: var(--bp-soft); }
 .automation-pill .nav-links .nav-cta, .automation-pill.is-dark .nav-links .nav-cta { background: var(--ink); color: var(--ink-on-accent); }
-.automation-pill .pill-progress span { background: var(--ink); }
+.automation-pill .pill-progress span { background: var(--redline); }
 
 /* Buttons: a white print and an outline. */
 .btn-primary, .demo-button { border: 1px solid var(--ink); background: var(--ink); color: var(--ink-on-accent); box-shadow: none; }
@@ -78,51 +83,17 @@ h3 { font-family: var(--sans); }
 a:hover { color: var(--bp-hi); }
 
 /* ---------- Home: the cover sheet ---------- */
-.automation-home .ah { position: relative; isolation: isolate; min-height: min(100svh, 1000px); display: grid; align-content: center; gap: clamp(20px, 2.4vw, 34px); padding: calc(var(--chrome-height) + clamp(30px, 3vw, 44px)) 0 clamp(26px, 2.6vw, 40px); cursor: crosshair; }
-/* The sheet border: a heavy line with a fine one inside it, like any drawing sheet. */
-.automation-home .ah::after { content: ''; position: absolute; z-index: -1; pointer-events: none;
-  inset: calc(var(--chrome-height) + 2px) clamp(8px, 1.6vw, 22px) clamp(8px, 1.6vw, 22px);
-  border: 2px solid var(--line-strong); box-shadow: inset 0 0 0 7px var(--bg), inset 0 0 0 8px var(--line); }
-.automation-home .ah.drafting-over-ui { cursor: auto; }
-@media (pointer: fine) { .automation-home .ah { cursor: none; } .automation-home .ah.drafting-over-ui { cursor: auto; } }
-.draft-field { position: absolute; inset: 0; z-index: -1; display: block; }
+.automation-home .ah { position: relative; isolation: isolate; min-height: min(100svh, 1000px); display: grid; align-content: center; gap: clamp(20px, 2.4vw, 34px); padding: calc(var(--chrome-height) + clamp(30px, 3vw, 44px)) 0 clamp(26px, 2.6vw, 40px); }
 .automation-home .ah h1 { font-weight: 500; font-size: clamp(2.8rem, 4.8vw, 5.4rem); letter-spacing: -.04em; line-height: .98; }
 .automation-home .ah .lead { color: var(--text-2); }
 .automation-home .ah-honest, .automation-home .ah-try { color: var(--muted); }
 .automation-home .ah-try a { color: var(--text); text-decoration-color: var(--line-strong); }
 .automation-home .home-secondary { color: var(--text); border-color: var(--line-strong); }
 .automation-home .home-secondary:hover { border-color: var(--ink); color: var(--ink); }
-.draft-hint { position: absolute; left: clamp(26px, 3.4vw, 46px); top: calc(var(--chrome-height) + 22px); margin: 0; display: flex; align-items: center; gap: 10px; color: var(--muted); font: 500 .8rem/1 var(--sans); transition: opacity .6s; }
-.draft-hint::before { content: ''; width: 18px; height: 0; border-top: 2px solid var(--ink); }
-.ah[data-drafted] .draft-hint { opacity: 0; }
-@media (pointer: coarse) { .draft-hint { display: none; } }
-
-/* The title block: what the sheet is, who drew it, and what is in the set. */
-.title-block { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, .8fr)) minmax(0, 1.5fr) minmax(0, .7fr); margin: 0; border: 2px solid var(--line-strong); background: var(--bg); cursor: auto; }
-.title-block > div { display: grid; align-content: space-between; gap: 10px; min-width: 0; padding: 12px clamp(10px, 1.2vw, 16px) 14px; border-left: 1px solid var(--line-strong); }
-.title-block > div:first-child { border-left: 0; }
-.title-block dt { color: var(--muted); font-size: .78rem; line-height: 1.2; }
-.title-block dd { margin: 0; color: var(--text); font: 500 clamp(1rem, 1.35vw, 1.3rem)/1.15 var(--sans); }
-.title-block .tb-n dd, .title-block .tb-sheet dd { font-size: clamp(1.6rem, 2.6vw, 2.5rem); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-@media (max-width: 1100px) {
-  .title-block { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .title-block > div { border-top: 1px solid var(--line-strong); }
-  .title-block .tb-project { grid-column: 1 / -1; border-top: 0; }
-  .title-block .tb-by { grid-column: span 3; }
-  .title-block > div:nth-child(2), .title-block .tb-by { border-left: 0; }
-}
-@media (max-width: 560px) {
-  .title-block { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .title-block > div { border-left: 0; }
-  .title-block .tb-by { grid-column: 1 / -1; }
-  .title-block > div:nth-child(3), .title-block > div:nth-child(5) { border-left: 1px solid var(--line-strong); }
-  .title-block .tb-sheet { grid-column: 1 / -1; }
-}
-
 /* The result on the right: real sheets and the window that made them. */
-.automation-home .loop-sheet { box-shadow: 0 22px 40px -26px #0a1a3a; }
+.automation-home .loop-sheet { box-shadow: 0 18px 34px -24px #15151580; }
 .automation-home .loop-sheet p i { background: var(--ink-on-accent); color: var(--ink); border-radius: 0; }
-.automation-home .loop-panel { filter: drop-shadow(0 24px 30px #0a1a3a99); }
+.automation-home .loop-panel { filter: drop-shadow(0 20px 26px #15151555); }
 .automation-home .loop figcaption { color: var(--muted); }
 
 /* The mark, drawn as a construction drawing in the closing section. */
@@ -288,3 +259,170 @@ main .catalog-task-heading h2, main .catalog-filter-heading strong, main .pcard 
 
 /* The result sits a little wider than tall, so the title block makes the first screen. */
 @media (min-width: 901px) { .automation-home .loop-stage { aspect-ratio: 1.4; } }
+
+/* The page's own index under the hero: five links on one rule, no box. */
+.sheet-index { margin: clamp(8px, 2vw, 24px) 0 clamp(32px, 5vw, 64px); border-top: 1px solid var(--line-strong); }
+.sheet-index ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 32px); }
+.sheet-index a { display: grid; gap: 4px; padding: 16px 0; min-height: 44px; color: var(--text); text-decoration: none; }
+.sheet-index a span { font-weight: 500; font-size: 1.05rem; }
+.sheet-index a i { font-style: normal; color: var(--muted); font-size: .88rem; }
+.sheet-index a:hover span, .sheet-index a:focus-visible span { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) {
+  .sheet-index ol { grid-template-columns: 1fr; }
+  .sheet-index li + li { border-top: 1px solid var(--line); }
+  .sheet-index a { padding: 12px 0; }
+}
+
+/* A section head: title left, what it is and what to do right. */
+.sheet-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .9fr); gap: 12px clamp(20px, 3vw, 48px); align-items: start; padding-top: 18px; border-top: 2px solid var(--ink); margin-bottom: clamp(28px, 4vw, 48px); }
+.sheet-head h2 { margin: 0; font-weight: 500; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.02; letter-spacing: 0; }
+.sheet-head-copy > p { margin: 0 0 14px; color: var(--text-2); font-size: clamp(.98rem, 1.15vw, 1.08rem); max-width: 60ch; }
+.sheet-head-copy > p:first-child { color: var(--text); }
+.automation-home .sub-head { margin: 0; font-weight: 500; font-size: clamp(1.4rem, 2.2vw, 2rem); }
+.showcase-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 18px; }
+.showcase-note { font-size: .92rem !important; color: var(--muted) !important; }
+@media (max-width: 1000px) {
+  .sheet-head { grid-template-columns: 1fr; }
+  }
+
+.showcase { padding: clamp(56px, 8vw, 112px) 0; }
+.showcase-shot { margin: 0; }
+.showcase-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: var(--deep); }
+.showcase-shot figcaption, .i3d-steps figcaption { margin-top: 10px; color: var(--text-2); font-size: .9rem; }
+.showcase-pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.showcase-side { display: grid; gap: 28px; }
+.showcase-side .showcase-shot img { width: auto; max-width: 100%; }
+.showcase-facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.showcase-facts li { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--text-2); font-size: .95rem; }
+.showcase-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.showcase-split .sheet-head { grid-template-columns: minmax(0, 1fr); }
+.showcase-split .sheet-head-copy { grid-column: auto; }
+.showcase-split > .showcase-shot { max-width: 560px; justify-self: end; }
+.showcase-modes { margin: 18px 0; border-top: 1px solid var(--line-strong); }
+.showcase-modes div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.showcase-modes dt { font-weight: 500; }
+.showcase-modes dd { margin: 0; color: var(--text-2); font-size: .95rem; }
+.i3d-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.i3d-steps figure { margin: 0; }
+.i3d-steps img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); }
+.i3d-steps b { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 10px; border: 1px solid var(--ink); font-weight: 500; font-size: .8rem; color: var(--text); }
+@media (max-width: 1000px) {
+  .showcase-pair, .showcase-split, .i3d-steps { grid-template-columns: 1fr; }
+  .showcase-split .sheet-head { grid-template-columns: 1fr; }
+  .showcase-split .sheet-head-copy { grid-column: auto; }
+  .showcase-split > .showcase-shot { justify-self: start; }
+}
+
+/* The suite board: every app by its own icon, grouped by the work it does. */
+.suite-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line); margin-bottom: clamp(32px, 5vw, 56px); }
+.suite-group { padding: 18px 18px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.suite-group h3 { margin: 0 0 12px; font-weight: 500; font-size: .86rem; color: var(--muted); }
+.suite-group ul { list-style: none; margin: 0; padding: 0; }
+.suite-group li > * { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; width: 100%; padding: 8px 10px; margin: 0 -10px; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-left: 2px solid transparent; }
+.suite-group li > button { cursor: pointer; }
+.suite-group li > button:hover { background: var(--bp-soft); }
+.suite-group li > button[aria-pressed="true"] { border-left-color: var(--bp-hi); background: var(--bp-soft); }
+.suite-group li > button:focus-visible { outline: 2px solid var(--bp-hi); outline-offset: -2px; }
+.suite-group li > div span { color: var(--muted); }
+.suite-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.suite-stage .suite-board { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
+.suite-viewer { position: sticky; top: 88px; }
+.suite-viewer figcaption b { color: var(--text); font-weight: 500; }
+@media (max-width: 1000px) {
+  .suite-stage { grid-template-columns: 1fr; }
+  .suite-viewer { order: -1; position: static; }
+}
+.suite-group img { width: 40px; height: 40px; display: block; }
+.suite-group span { display: grid; color: var(--text-2); font-size: .86rem; line-height: 1.3; }
+.suite-group span b { color: var(--text); font-weight: 500; font-size: 1rem; }
+.suite-launcher img { border-color: var(--line-strong); }
+@media (max-width: 1000px) { .suite-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .suite-board, .suite-stage .suite-board { grid-template-columns: 1fr; } }
+html { scroll-padding-top: 80px; }
+
+/* Screen recordings: the real windows, moving. */
+.demo-clip { margin: 0; }
+.demo-clip video { display: block; width: 100%; height: auto; background: var(--deep); border: 1px solid var(--line-strong); }
+.demo-clip figcaption { margin-top: 10px; color: var(--text-2); font-size: .9rem; }
+.addin-clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); margin-bottom: clamp(48px, 7vw, 88px); align-items: start; }
+#i3d .demo-clip { max-width: 900px; margin: 0 0 clamp(28px, 4vw, 44px); }
+.suite-clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.showcase-split > .demo-clip { max-width: 520px; justify-self: end; width: 100%; }
+@media (max-width: 1000px) {
+  .addin-clips, .suite-clips { grid-template-columns: 1fr; }
+  .showcase-split > .demo-clip { justify-self: start; }
+}
+
+
+/* ================= The sheet's own conventions ================= */
+
+/* The sheet border: an ink frame inset from the window, with zone numbers along the top and letters
+   down the side, as on any plotted sheet. Drawn once, fixed, and only where there is room for it. */
+.sheet-frame { display: none; }
+@media (min-width: 1100px) {
+  .sheet-frame { display: block; position: fixed; inset: var(--frame-inset); z-index: 40; pointer-events: none; border: 1px solid var(--ink); }
+  .sheet-frame::before { content: ""; position: absolute; inset: 14px; border: 1px solid var(--line-strong); }
+  .sheet-zones { position: absolute; display: flex; margin: 0; padding: 0; list-style: none; color: var(--muted); font: 500 10px/14px var(--sans); }
+  .sheet-zones li { flex: 1; display: grid; place-items: center; }
+  .sheet-zones li + li { border-left: 1px solid var(--line-strong); }
+  .sheet-zones.is-top { top: 0; left: 14px; right: 14px; height: 14px; }
+  .sheet-zones.is-side { top: 14px; bottom: 14px; left: 0; width: 14px; flex-direction: column; }
+  .sheet-zones.is-side li + li { border-left: 0; border-top: 1px solid var(--line-strong); }
+  body:has(.sheet-frame) main { padding-inline: calc(var(--frame-inset) + 14px); }
+  body:has(.sheet-frame) .ax-footer { padding-inline: calc(var(--pad) + var(--frame-inset) + 14px); }
+}
+@media print { .sheet-frame { display: none; } }
+
+/* View titles. Each section head is set like a view on a sheet: its bubble, the title, the heavy rule
+   over a thin one. Drawn in the heading's own colour, so it holds on the dark bands too. */
+main { counter-reset: view; }
+.sheet-head, main .catalog-top, .demo-section-title { border-top: 0 !important; }
+.sheet-head h2, main .catalog-top h2, .demo-section-title h2, .automation-home .split-head h2, .automation-home .dialog-wall-head h2 {
+  --tag: 1.1em;
+  counter-increment: view; position: relative; display: block; padding: 0 0 14px calc(var(--tag) + .4em); border-bottom: 0;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) left calc(100% - 7px) / 100% 1px no-repeat;
+}
+.sheet-head h2::before, main .catalog-top h2::before, .demo-section-title h2::before, .automation-home .split-head h2::before, .automation-home .dialog-wall-head h2::before {
+  content: ""; position: absolute; left: 0; top: .02em; width: var(--tag); height: var(--tag); box-sizing: border-box;
+  border: max(2px, .05em) solid currentColor; border-radius: 50%;
+}
+.sheet-head h2::after, main .catalog-top h2::after, .demo-section-title h2::after, .automation-home .split-head h2::after, .automation-home .dialog-wall-head h2::after {
+  content: counter(view); position: absolute; left: 0; top: .02em; width: var(--tag); height: var(--tag);
+  display: grid; place-items: center; font-size: .38em; width: calc(var(--tag) / .38); height: calc(var(--tag) / .38);
+  font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+.wall-band .dialog-wall-head h2, .wall-band .dialog-wall-head p { color: var(--on-dark) !important; }
+.wall-band .dialog-wall-head p { color: var(--on-dark-2) !important; }
+.sheet-head { padding-top: 0; }
+
+/* The index under the hero is the sheet's title block: ruled cells, a small label over each entry. */
+.sheet-index { border: 2px solid var(--ink); background: var(--panel); }
+.sheet-index ol { gap: 0; }
+.sheet-index li + li { border-left: 1px solid var(--ink); }
+.sheet-index a { padding: 12px 16px 14px; transition: background .2s; }
+.sheet-index a span { order: 2; font-size: 1.12rem; }
+.sheet-index a i { order: 1; font-size: .8rem; }
+.sheet-index a:hover, .sheet-index a:focus-visible { background: var(--paper-2); }
+.sheet-index a:hover span, .sheet-index a:focus-visible span { text-decoration: none; box-shadow: inset 0 -2px var(--redline); }
+@media (max-width: 900px) { .sheet-index li + li { border-left: 0; border-top: 1px solid var(--ink); } }
+
+/* Redline: the one colour, for what is chosen or in focus. */
+:focus-visible { outline-color: var(--redline) !important; }
+.explorer-suites button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--redline); }
+.explorer-groups button[aria-pressed="true"] { border-bottom-color: var(--redline); }
+.explorer-tools a:hover, .explorer-tools a[aria-current="true"] { box-shadow: inset 3px 0 var(--redline); }
+.suite-group li > button[aria-pressed="true"] { border-left-color: var(--redline); }
+.hero-stage-tabs button[aria-pressed="true"] { box-shadow: inset 0 -2px var(--redline); }
+.flow-node.is-on rect { stroke: var(--ink); }
+.flow-gate path { stroke: var(--redline); }
+
+/* Dark plates: every dialog picture and recording sits on the Revit window colour, with an ink edge. */
+.showcase-shot img, .i3d-steps img, .demo-clip video, .explorer-preview, .tp-show, .wall-band { background: var(--deep); }
+.explorer-preview, .explorer-preview figcaption, .explorer-window-bar { color: var(--on-dark); border-color: #3a3b3f; }
+.explorer-preview figcaption > span, .explorer-window-bar { color: var(--on-dark-2); }
+.explorer-links a { color: var(--on-dark); text-decoration-color: #6b6c70; }
+.wall-band, .wall-band h2, .wall-band p { color: var(--on-dark); }
+.tp-show, .tp-show h2, .tp-show .tp-label, .tp-show-n { color: var(--on-dark); }
+
+/* Buttons: ink, and an outline. Square, as drawn. */
+.btn-primary:hover, .demo-button:hover { background: var(--bg); }

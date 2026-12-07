@@ -75,7 +75,7 @@ function FlowGraph({ g, route, still }: { g: Layout; route: number; still: boole
     <svg className={'flow-' + g.id} viewBox={`0 0 ${g.w} ${g.h}`} role="img" aria-labelledby={'flow-title-' + g.id}>
       <title id={'flow-title-' + g.id}>A request from an AI app goes through the ArchiTECH MCP Connector, is shown to you first, and then runs in Revit, Rhino, SketchUp, AutoCAD or Blender.</title>
       <defs>
-        <linearGradient id={'flow-hot-' + g.id} x1="0" x2="1"><stop offset="0" stopColor="#7b9be6" stopOpacity="0" /><stop offset=".5" stopColor="#a9c1f5" /><stop offset="1" stopColor="#7b9be6" stopOpacity="0" /></linearGradient>
+        <linearGradient id={'flow-hot-' + g.id} x1="0" x2="1"><stop offset="0" stopColor="#7b9be6" stopOpacity="0" /><stop offset=".5" stopColor="#a3b5cc" /><stop offset="1" stopColor="#7b9be6" stopOpacity="0" /></linearGradient>
       </defs>
 
       {AI_APPS.map((name, i) => {

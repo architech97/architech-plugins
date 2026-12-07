@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
+<title id="title">ArchiTECH Vector app icon</title>
+<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
+<g id="symbol" transform="translate(-1.68 -1.98) scale(1.0526)"><path fill="#ECF385" d="M13 40H16C17 28 24 22 34 22C39 22 42 19 42 16V13H51V22H47C45 27 40 30 34 30C27 30 23 34 23 41V51H13Z"/><path fill="#F1EFEA" d="M42 13H51V22H42Z"/></g>
+</svg>

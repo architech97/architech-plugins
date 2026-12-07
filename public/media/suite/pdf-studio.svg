@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
+<title id="title">ArchiTECH PDF Studio app icon</title>
+<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
+<g id="symbol" transform="translate(2.00 1.22) scale(0.9524)"><path fill="#F7A9BB" fill-rule="evenodd" d="M18 11h20l11 11v27a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4zm2 6v30h23V26h-9v-9zm20 3.5 2.5 2.5H40z"/><path fill="#F1EFEA" d="M24 33h15v7H24z"/></g>
+</svg>
