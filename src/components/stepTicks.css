@@ -1,0 +1,11 @@
+.step-ticks { display: flex; gap: 3px; margin: 8px 0 0; padding: 0; list-style: none; }
+.step-ticks li { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+.step-ticks li[data-state="done"] { background: var(--ink); }
+.step-ticks li[data-state="now"]::after { content: ""; position: absolute; inset: 0; background: var(--redline); transform-origin: left; }
+.step-ticks[data-running] li[data-state="now"]::after { animation: step-fill var(--hold) linear both; }
+@keyframes step-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* a picture that changes by itself fades in rather than cutting */
+.step-fade { animation: step-in .45s ease both; }
+@keyframes step-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .step-fade { animation: none; } }

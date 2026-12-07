@@ -1,8 +1,10 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ArrowLeft, ArrowRight, Maximize2, Moon, Sun, X } from 'lucide-react'
 import type { DialogShot, Product } from '../data/types'
 import { asset } from './Brand'
 import { dialogAlt, imageProps, leadShot } from './dialogImage'
+import { prefetch, useAutoStep } from './useAutoStep'
+import { StepTicks } from './StepTicks'
 import './dialogGallery.css'
 
 const sourceNote = (shot: DialogShot) => shot.real ? 'Screenshot of the installed build' : 'Rendered from the product’s own window, with sample data'
@@ -16,12 +18,23 @@ export function DialogGallery({ product, eager = false, ratio, dark = false }: {
   // such as a chat excerpt never sets the shape of the stage for every full window after it.
   const lead = leadShot(product.dialogs)
   const dialogs = lead ? [lead, ...product.dialogs.filter((shot) => shot !== lead)] : product.dialogs
-  const [index, setIndex] = useState(0)
+  // It plays through the windows like a GIF until the reader steps by hand.
+  const auto = useAutoStep(dialogs.length)
+  const index = auto.index
   const [light, setLight] = useState(false)
   const [zoomed, setZoomed] = useState(false)
   const lightbox = useRef<HTMLDialogElement>(null)
   const tabs = useRef<HTMLDivElement>(null)
   const shot = dialogs[index]
+  useEffect(() => {
+    const next = dialogs[(index + 1) % dialogs.length]
+    if (next) prefetch(imageProps(next[light && next.light ? 'light' : 'dark']!))
+  }, [index, light, dialogs])
+  // Auto-stepping keeps the tab strip in step, without moving the page.
+  useEffect(() => {
+    const strip = tabs.current, tab = strip?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[index]
+    if (strip && tab) strip.scrollTo({ left: tab.offsetLeft - strip.clientWidth / 2 + tab.clientWidth / 2, behavior: 'smooth' })
+  }, [index])
   if (!shot) return null
   const theme = light && shot.light ? 'light' : 'dark'
   const image = shot[theme]!
@@ -30,13 +43,13 @@ export function DialogGallery({ product, eager = false, ratio, dark = false }: {
   const stage = ratio ?? Math.max(1.25, dialogs[0].dark[1] / dialogs[0].dark[2])
   // The frame fits the picture on show: a small confirmation or a chat excerpt gets a small frame, not the
   // empty height of the main window. A fixed ratio (the home page) keeps one height for every picture.
-  const fit = ratio ? Math.max(...dialogs.map((d) => d.dark[2])) + 72 : Math.max(shot.dark[2] + 72, 280)
+  // While it plays, the frame keeps the height of the tallest window, so the page below never jumps.
+  const fit = Math.max(Math.max(...dialogs.map((d) => d.dark[2])) + 72, 280)
 
   const select = (next: number, focus = false) => {
-    setIndex(next)
+    auto.go(next)
     const tab = tabs.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]
     if (focus) tab?.focus({ preventScroll: true })
-    tab?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
   const onKey = (event: KeyboardEvent<HTMLButtonElement>) => {
     const count = dialogs.length
@@ -49,7 +62,7 @@ export function DialogGallery({ product, eager = false, ratio, dark = false }: {
   }
 
   return (
-    <div className={dark ? 'dg on-dark' : 'dg'}>
+    <div className={dark ? 'dg on-dark' : 'dg'} ref={auto.ref as React.RefObject<HTMLDivElement>} {...auto.hover}>
       <div className="dg-head">
         <div className="dg-tabs" role="tablist" aria-label={product.name + ' dialogs'} ref={tabs}>
           {dialogs.map((item, i) => (
@@ -77,10 +90,11 @@ export function DialogGallery({ product, eager = false, ratio, dark = false }: {
       <div className="dg-panel" role="tabpanel" id={id + '-panel'} aria-labelledby={id + '-tab-' + index}>
         <button type="button" className="dg-stage" style={{ aspectRatio: String(stage), maxHeight: `min(82vh, ${fit}px)` }} onClick={() => { setZoomed(true); lightbox.current?.showModal() }}
           aria-label={'Zoom the ' + shot.title + ' dialog to 1:1'}>
-          <img key={image[0]} {...imageProps(image)} alt={dialogAlt(product, shot, theme)} decoding="async"
+          <img key={image[0]} className="step-fade" {...imageProps(image)} alt={dialogAlt(product, shot, theme)} decoding="async"
             loading={eager && index === 0 ? 'eager' : 'lazy'} fetchPriority={eager && index === 0 ? 'high' : undefined} />
           <span className="dg-zoom" aria-hidden="true"><Maximize2 size={15} /> 1:1</span>
         </button>
+        <StepTicks count={dialogs.length} index={index} running={auto.running} hold={auto.hold} />
         <div className="dg-foot">
           <p className="dg-caption" aria-live="polite">
             <strong>{shot.title}</strong>

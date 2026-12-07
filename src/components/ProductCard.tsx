@@ -1,9 +1,10 @@
-import { useEffect, useId, useRef, type RefObject } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import type { Product } from '../data/types'
 import { suiteById } from '../data/suites'
 import { asset } from './Brand'
 import { dialogAlt, thumbProps } from './dialogImage'
+import { prefetch, useAutoStep } from './useAutoStep'
 import './catalog.css'
 
 type Specimen = {
@@ -81,6 +82,17 @@ export function ProductCard({ p, deferImage = false }: { p: Product; deferImage?
   const titleId = useId()
   const suite = suiteById(p.suite)
   const dialog = p.dialogs[0]
+  // A glimpse of every window: it plays while pointed at, or on a touch screen while the whole card shows.
+  const [touch, setTouch] = useState(false)
+  useEffect(() => { setTouch(!matchMedia('(hover: hover)').matches) }, [])
+  const frames = useMemo(() => p.dialogs.length > 1 ? [...new Map(p.dialogs.map((d) => [d.dark[0], d])).values()] : [], [p.dialogs])
+  const auto = useAutoStep(frames.length, touch ? { whenVisible: .8, hold: 1800 } : { onHover: true, whenVisible: .1, hold: 1300 })
+  const frame = auto.index > 0 ? frames[auto.index] : undefined
+  useEffect(() => {
+    if (!auto.running) return
+    const next = frames[(auto.index + 1) % frames.length]
+    if (next) prefetch(thumbProps(next.dark))
+  }, [auto.running, auto.index, frames])
   const media = dialog ? undefined : p.media?.find((item) => item.kind === 'image')
   const specimen = SPECIMENS[p.slug]
   const productPath = '/plugins/' + p.slug
@@ -92,12 +104,14 @@ export function ProductCard({ p, deferImage = false }: { p: Product; deferImage?
   }, [])
 
   return (
-    <article className="pcard product-card" aria-labelledby={titleId}>
+    <article className="pcard product-card" aria-labelledby={titleId} ref={auto.ref as React.RefObject<HTMLElement>} {...auto.hover}>
       <Link className="pcard-link" to={productPath} aria-labelledby={titleId}><span className="sr-only">{p.name}</span></Link>
       {(dialog || media || specimen) && (
         <figure className="product-preview">
           <div className={'product-preview-art ' + (dialog ? 'is-native' : media ? 'is-desktop' : 'is-specimen')}>
-            {dialog
+            {frame
+              ? <img key={frame.dark[0]} className="step-fade" {...thumbProps(frame.dark)} alt={dialogAlt(p, frame)} decoding="async" />
+              : dialog
               ? <CardPreview img={previewRef} defer={deferImage} {...thumbProps(dialog.dark)} alt={dialogAlt(p, dialog)} />
               : media ? <CardPreview img={previewRef} defer={deferImage} src={asset(media.src)} alt={media.alt} />
               : specimen && <SpecimenDrawing specimen={specimen} />}

@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { PRODUCTS, productBySlug } from '../data/catalog'
+import type { DialogShot } from '../data/types'
+import { prefetch, useAutoStep } from '../components/useAutoStep'
+import { StepTicks } from '../components/StepTicks'
 import { asset } from '../components/Brand'
 import { dialogAlt, imageProps } from '../components/dialogImage'
 import { ConnectorFlow } from '../components/blueprint/ConnectorFlow'
@@ -74,18 +77,27 @@ export function DemoClip({ name, label, caption, dir = 'media/clips/', size }: {
   )
 }
 
-function shot(slug: string, state: string) {
+/**
+ * Some of one product's windows as a loop, starting at `from`. `pick` chooses which windows join it
+ * (the full windows, say, or only the approval prompts).
+ */
+function Shot({ slug, from, pick = () => true, slot = 900, caption }: {
+  slug: string; from: string; pick?: (shot: DialogShot) => boolean; slot?: number; caption?: string
+}) {
   const product = productBySlug(slug)!
-  const found = product.dialogs.find((d) => d.state === state) ?? product.dialogs[0]
-  return { product, found }
-}
-
-function Shot({ slug, state, slot = 900, caption }: { slug: string; state: string; slot?: number; caption?: string }) {
-  const { product, found } = shot(slug, state)
+  const chosen = product.dialogs.filter(pick)
+  const start = Math.max(0, chosen.findIndex((d) => d.state === from))
+  const frames = [...chosen.slice(start), ...chosen.slice(0, start)]
+  const { index, running, ref, hover, hold } = useAutoStep(frames.length)
+  useEffect(() => { const next = frames[(index + 1) % frames.length]; if (next) prefetch(imageProps(next.dark, slot)) }, [index, frames, slot])
+  const found = frames[index]
   return (
-    <figure className="showcase-shot">
-      <img {...imageProps(found.dark, slot)} alt={dialogAlt(product, found)} loading="lazy" decoding="async" />
-      {caption && <figcaption>{caption}</figcaption>}
+    <figure className="showcase-shot" ref={ref as React.RefObject<HTMLElement>} {...hover}>
+      <div className="showcase-plate" style={{ aspectRatio: `${Math.max(...frames.map((f) => f.dark[1]))} / ${Math.max(...frames.map((f) => f.dark[2]))}` }}>
+        <img key={found.dark[0]} className="step-fade" {...imageProps(found.dark, slot)} alt={dialogAlt(product, found)} loading="lazy" decoding="async" />
+      </div>
+      <StepTicks count={frames.length} index={index} running={running} hold={hold} />
+      <figcaption><b>{found.state}</b>{caption && <> {caption}</>}</figcaption>
     </figure>
   )
 }
@@ -113,9 +125,9 @@ export function McpShowcase() {
         </SheetHead>
         <ConnectorFlow hostSlugs={new Set(PRODUCTS.map((p) => p.slug))} />
         <div className="showcase-pair">
-          <Shot slug="revit-mcp" state="Capabilities" caption="You choose, command by command, what AI apps may use." />
+          <Shot slug="revit-mcp" from="Capabilities" pick={(d) => d.dark[1] >= 900} caption="The Connector’s own windows: you choose, command by command, what AI apps may use." />
           <div className="showcase-side">
-            <Shot slug="revit-mcp" state="Review reversible" slot={460} caption="A change waits here until you approve it." />
+            <Shot slug="revit-mcp" from="Review reversible" pick={(d) => d.dark[1] < 600} slot={460} caption="A change waits here until you approve it." />
             <Facts items={[
               'Connects in about a minute to Claude Desktop, Claude Code, Codex, Cursor or any MCP client.',
               'Destructive changes are flagged separately and need their own approval.',
@@ -174,13 +186,18 @@ function SuiteEntry({ app }: { app: SuiteApp }) {
   </>
 }
 
+/** The apps with a recording, in the order the board lists them; the launcher opens the tour. */
+const TOUR = [SUITE_APPS.find((a) => a.key === 'launcher')!, ...SUITE.flatMap((g) => g.apps).filter((a) => a.teaser && a.key !== 'launcher')]
+const TOUR_HOLD = 5000
+
 export function SoftwareShowcase() {
   const mail = `mailto:${CONTACT.email}?subject=ArchiTECH%20Software%20early%20access`
-  const [pick, setPick] = useState('launcher')
+  // A glimpse of every app in turn, a few seconds each, until the reader picks one.
+  const tour = useAutoStep(TOUR.length, { hold: TOUR_HOLD, whenVisible: .3 })
   const viewer = useRef<HTMLDivElement>(null)
-  const current = SUITE_APPS.find((a) => a.key === pick)!
+  const current = TOUR[tour.index]
   const choose = (app: SuiteApp) => {
-    setPick(app.key)
+    tour.go(TOUR.indexOf(app))
     // On a narrow screen the player sits above the list: bring it back into view.
     const box = viewer.current?.getBoundingClientRect()
     if (box && (box.top < 0 || box.bottom > innerHeight)) {
@@ -204,7 +221,7 @@ export function SoftwareShowcase() {
                   {group.apps.map((app) => (
                     <li key={app.key}>
                       {app.teaser
-                        ? <button type="button" aria-pressed={pick === app.key} aria-controls="suite-teaser" onClick={() => choose(app)}><SuiteEntry app={app} /></button>
+                        ? <button type="button" aria-pressed={current.key === app.key} aria-controls="suite-teaser" onClick={() => choose(app)}><SuiteEntry app={app} /></button>
                         : <div><SuiteEntry app={app} /></div>}
                     </li>
                   ))}
@@ -212,10 +229,11 @@ export function SoftwareShowcase() {
               </section>
             ))}
           </div>
-          <div className="suite-viewer" id="suite-teaser" ref={viewer}>
+          <div className="suite-viewer" id="suite-teaser" ref={(el) => { viewer.current = el; tour.ref.current = el }} {...tour.hover}>
             <DemoClip key={current.key} name={current.key} dir="media/suite/clips/" size={[1280, 800]}
               label={'Screen recording: ArchiTECH ' + current.name + ', ' + current.use.toLowerCase()}
-              caption={<><b>{current.name}</b> {current.use}. Choose another app to see it.</>} />
+              caption={<><b>{current.name}</b> {current.use}. {tour.running ? 'Each app plays in turn; choose one to stay on it.' : 'Choose another app to see it.'}</>} />
+            <StepTicks count={TOUR.length} index={tour.index} running={tour.running} hold={tour.hold} />
           </div>
         </div>
       </div>

@@ -21,16 +21,7 @@
 /* the player */
 .rb-loop { margin: 0; min-width: 0; }
 .rb-plate { position: relative; aspect-ratio: 16 / 10; display: grid; place-items: center; padding: clamp(10px, 2vw, 22px); background: var(--deep); overflow: hidden; }
-.rb-plate img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; animation: rb-in .45s ease both; }
-@keyframes rb-in { from { opacity: 0; } to { opacity: 1; } }
-
-.rb-ticks { display: flex; gap: 3px; margin: 8px 0 0; padding: 0; list-style: none; }
-.rb-ticks li { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
-.rb-ticks li[data-state="done"] { background: var(--ink); }
-.rb-ticks li[data-state="now"] { background: var(--line); }
-.rb-ticks li[data-state="now"]::after { content: ""; position: absolute; inset: 0; background: var(--redline); transform-origin: left; transform: scaleX(1); }
-.rb-loop[data-running] .rb-ticks li[data-state="now"]::after { animation: rb-fill var(--hold) linear both; }
-@keyframes rb-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rb-plate img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 
 .rb-loop figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 12px; font-size: .92rem; color: var(--text-2); }
 .rb-title { flex: 1 1 240px; min-width: 0; }
@@ -41,7 +32,6 @@
 .rb-step button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .rb-loop figcaption a { color: var(--ink); text-underline-offset: 3px; }
 
-@media (prefers-reduced-motion: reduce) { .rb-plate img { animation: none; } }
 @media (max-width: 560px) {
   .rb-row { grid-template-columns: 1fr; gap: 4px; padding: 10px 0; }
   .rb-label { padding-top: 0; }
