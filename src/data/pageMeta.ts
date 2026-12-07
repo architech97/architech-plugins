@@ -12,7 +12,8 @@ export type PageMeta = { title: string; description: string }
 
 const home: PageMeta = {
   title: 'ArchiTECH Automation | BIM tools by Navneet Singh',
-  description: `${counts.catalogue}. Each Revit add-in is shown through its real windows. ${counts.awaitingDialogNote}`,
+  // under ~155 characters, so search results show it whole
+  description: `${counts.products} BIM tools by Navneet Singh: Revit add-ins, desktop apps and connectors, each shown through its real windows.`,
 }
 
 const STATIC: Record<string, PageMeta> = {
