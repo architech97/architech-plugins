@@ -1,5 +1,5 @@
 /**
- * ArchiTECH Platform — all 59 applications (56 Windows desktop apps + 3 web tools),
+ * ArchiTECH Platform — all 55 applications (52 Windows desktop apps + 3 web tools),
  * grouped into 10 ordered workflow disciplines across 6 separated pillars
  * (keeping AEC engineering and Finance & Accounting strictly separate).
  * Icons live in public/media/suite/<key>.svg (Concept A Obsidian Architectural Monolith).
@@ -38,7 +38,7 @@ export const SUITE_PILLARS: readonly SuitePillar[] = [
 export const PLATFORM_HUB_PREVIEW: SuiteApp = {
   key: 'platform',
   name: 'ArchiTECH Platform',
-  use: 'Native Rust launcher unifying all 59 applications across 6 disciplines',
+  use: 'Native Rust launcher unifying all 55 applications across 6 disciplines',
   still: 'platform-live.webp',
   stillSize: [1280, 793],
 }
@@ -48,8 +48,7 @@ export const SUITE: SuiteGroup[] = [
     title: 'BIM and coordination',
     pillar: 'AEC',
     apps: [
-      { key: 'bim-suite', name: 'BIM Suite', use: 'All-in-one BIM viewer and modeller' },
-      { key: 'bim', name: 'BIM', use: 'Building information models (.rvt/.bimc)', teaser: true },
+      { key: 'bim', name: 'BIM', use: 'Unified BIM authoring (.rvt/.bimc) and 3D/IFC suite', teaser: true },
       { key: 'navis', name: 'Navis', use: 'IFC federation and clash review' },
       { key: 'bim-validator', name: 'BIM Validator', use: 'IDS compliance and BCF issues' },
       { key: 'ifc-viewer', name: 'IFC Viewer', use: 'Lightweight IFC inspection' },
@@ -60,8 +59,7 @@ export const SUITE: SuiteGroup[] = [
     title: 'CAD and civil infrastructure',
     pillar: 'AEC',
     apps: [
-      { key: 'cad-studio', name: 'CAD Studio', use: '2D and 3D DWG/DXF CAD' },
-      { key: 'cad', name: 'CAD', use: 'Drafting, with a familiar workflow', teaser: true },
+      { key: 'cad', name: 'CAD', use: 'Unified 2D/3D DWG drafting and CAD/GIS studio', teaser: true },
       { key: 'infra-studio', name: 'Infra Studio', use: 'GIS and civil design plugin' },
       { key: '3dmap-studio', name: '3DMap Studio', use: '3D printable city maps' },
       { key: 'web-ifccad', name: 'IFCCAD Explorer', use: 'IFCX CAD format explorer', kind: 'Web' },
@@ -114,9 +112,7 @@ export const SUITE: SuiteGroup[] = [
     title: 'PDF, documents and office',
     pillar: 'Docs',
     apps: [
-      { key: 'pdf', name: 'PDF', use: 'Construction PDF review and takeoff', teaser: true },
-      { key: 'aec-pdf-studio', name: 'AEC PDF Studio', use: 'Open AEC PDF markup and sheets' },
-      { key: 'pdf-studio', name: 'PDF Studio', use: 'PDF editing, compare and packaging', teaser: true },
+      { key: 'pdf', name: 'PDF', use: 'Unified construction PDF markup, takeoff and compare', teaser: true },
       { key: 'office-studio', name: 'Office Studio', use: 'Open AEC document workspace' },
       { key: 'word', name: 'Word', use: 'Word processing and reports', teaser: true },
       { key: 'grid', name: 'Grid', use: 'Spreadsheets and issue schedules', teaser: true },
