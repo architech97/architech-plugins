@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Calc Studio app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#F0BA54" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(0.0 0.0) scale(1.0000)">
+    <path fill="#F0BA54" fill-rule="evenodd" d="M 52.0 56.0 H 136.0 V 92.0 H 52.0 Z M 52.0 110.0 H 196.0 V 146.0 H 52.0 Z M 52.0 164.0 H 112.0 V 200.0 H 52.0 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 152.0 56.0 H 204.0 V 92.0 H 152.0 Z M 128.0 164.0 H 204.0 V 200.0 H 128.0 Z"/>
+  </g>
+</svg>

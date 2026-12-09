@@ -73,7 +73,7 @@ export default function Home() {
             mcp: 'AI apps in five design apps',
             assistant: 'A chat that knows your model',
             i3d: 'Photo to Revit family',
-            software: `${SUITE_COUNT} Windows apps`,
+            software: `${SUITE_COUNT} apps, 6 disciplines`,
           }} />
         </div>
       </section>

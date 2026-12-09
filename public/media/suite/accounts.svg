@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
-<title id="title">ArchiTECH Accounts app icon</title>
-<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
-<g id="symbol" transform="translate(1.52 1.22) scale(0.9524)"><path fill="#ADE7A3" fill-rule="evenodd" d="M11 16c8-4 15-4 21 1 6-5 13-5 21-1v34c-8-4-15-4-21 1-6-5-13-5-21-1zm5 4v23c4-1 9-1 14 1V22c-5-3-10-3-14-2zm18 2v22c5-2 10-2 14-1V20c-4-1-9-1-14 2z"/><path fill="#F1EFEA" d="M19 25h8v4h-8zm0 7h8v4h-8zm19-2 3 3 5-7v7l-5 6-4-5z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Accounts app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#34D399" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(1.7 0.7) scale(0.9870)">
+    <path fill="#34D399" fill-rule="evenodd" d="M 52.0 52.0 H 118.0 V 168.0 H 52.0 Z M 138.0 84.0 H 204.0 V 168.0 H 138.0 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 52.0 182.0 H 204.0 V 206.0 H 52.0 Z M 138.0 52.0 H 204.0 V 70.0 H 138.0 Z"/>
+  </g>
 </svg>

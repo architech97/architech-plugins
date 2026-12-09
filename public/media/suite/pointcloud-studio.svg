@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Pointcloud Studio app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#6E94F2" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(6.4 6.4) scale(0.9500)">
+    <path fill="#6E94F2" fill-rule="evenodd" d="M 114.0 48.0 H 142.0 V 76.0 H 114.0 Z M 114.0 180.0 H 142.0 V 208.0 H 114.0 Z M 48.0 114.0 H 76.0 V 142.0 H 48.0 Z M 180.0 114.0 H 208.0 V 142.0 H 180.0 Z M 76.0 76.0 H 100.0 V 100.0 H 76.0 Z M 156.0 76.0 H 180.0 V 100.0 H 156.0 Z M 76.0 156.0 H 100.0 V 180.0 H 76.0 Z M 156.0 156.0 H 180.0 V 180.0 H 156.0 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 128.0 98.0 L 158.0 128.0 L 128.0 158.0 L 98.0 128.0 Z"/>
+  </g>
+</svg>

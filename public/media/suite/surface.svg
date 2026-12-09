@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
-<title id="title">ArchiTECH Surface app icon</title>
-<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
-<g id="symbol" transform="translate(4.73 3.46) scale(0.8556)"><g transform="scale(.25)"><path fill="#83E0D3" fill-opacity=".25" d="M43 148C85 64 155 51 212 95L212 142C155 98 85 110 43 194Z"/><path fill="none" stroke="#83E0D3" stroke-width="18" stroke-linecap="round" d="M43 148C85 64 155 51 212 95M43 194C85 110 155 98 212 142"/><path fill="none" stroke="#F1EFEA" stroke-width="10" stroke-linecap="round" d="M43 148V194M96 87V134M153 72V119M212 95V142"/></g></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Surface app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#FF8663" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(6.4 -5.0) scale(0.9500)">
+    <path fill="#FF8663" fill-rule="evenodd" d="M 48 164 C 76 72 152 56 208 98 V 136 C 152 94 88 110 48 198 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 64.0 152.0 H 84.0 V 204.0 H 64.0 Z M 118.0 118.0 H 138.0 V 204.0 H 118.0 Z M 172.0 134.0 H 192.0 V 204.0 H 172.0 Z"/>
+  </g>
 </svg>

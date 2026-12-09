@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Planner Studio app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#F0BA54" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(6.4 6.4) scale(0.9500)">
+    <path fill="#F0BA54" fill-rule="evenodd" d="M 48.0 56.0 H 140.0 V 88.0 H 48.0 Z M 84.0 112.0 H 208.0 V 144.0 H 84.0 Z M 116.0 168.0 H 208.0 V 200.0 H 116.0 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 56.0 168.0 H 98.0 V 200.0 H 56.0 Z M 158.0 56.0 H 208.0 V 88.0 H 158.0 Z"/>
+  </g>
+</svg>

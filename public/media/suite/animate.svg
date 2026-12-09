@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
-<title id="title">ArchiTECH Animate app icon</title>
-<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
-<g id="symbol" transform="translate(0.29 0.97) scale(0.9756)"><path fill="#F4CA65" d="M12 43 21 34 30 43 21 52ZM26 32 32 26 38 32 32 38ZM33 21 43 11 53 21 43 31Z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Animate app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#AE92FF" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(2.6 10.2) scale(0.9500)">
+    <path fill="#AE92FF" fill-rule="evenodd" d="M 74.0 160.0 L 96.0 182.0 L 74.0 204.0 L 52.0 182.0 Z M 120.0 106.0 L 150.0 136.0 L 120.0 166.0 L 90.0 136.0 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 174.0 44.0 L 212.0 82.0 L 174.0 120.0 L 136.0 82.0 Z"/>
+  </g>
 </svg>

@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
-<title id="title">ArchiTECH Launcher app icon</title>
-<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
-<g id="symbol" transform="translate(0.78 0.97) scale(0.9756)"><path fill="#75E2D7" d="m32 11 19 19h-9l-6-6v17h-8V24l-6 6h-9z"/><path fill="#F1EFEA" d="M13 38h7v7h24v-7h7v10a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Craft Launcher app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#818CF8" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(3.3 5.2) scale(0.9744)">
+    <path fill="#818CF8" fill-rule="evenodd" d="M 52 136 H 82 V 176 H 174 V 136 H 204 V 204 H 52 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 128 48 L 184 104 H 146 V 156 H 110 V 104 H 72 Z"/>
+  </g>
 </svg>

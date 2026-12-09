@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
-<title id="title">ArchiTECH PDF Studio app icon</title>
-<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
-<g id="symbol" transform="translate(2.00 1.22) scale(0.9524)"><path fill="#F7A9BB" fill-rule="evenodd" d="M18 11h20l11 11v27a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4zm2 6v30h23V26h-9v-9zm20 3.5 2.5 2.5H40z"/><path fill="#F1EFEA" d="M24 33h15v7H24z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH PDF Studio app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#4FD1A0" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(6.4 6.4) scale(0.9500)">
+    <path fill="#4FD1A0" fill-rule="evenodd" d="M 48 48 H 148 V 172 H 48 Z M 74 74 V 146 H 122 V 74 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 108 84 H 208 V 208 H 108 Z M 134 110 V 182 H 182 V 110 Z"/>
+  </g>
 </svg>

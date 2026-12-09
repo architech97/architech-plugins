@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Geotech Studio app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#4CC9E8" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(9.4 7.5) scale(0.9268)">
+    <path fill="#4CC9E8" fill-rule="evenodd" d="M 48.0 72.0 H 108.0 V 100.0 H 48.0 Z M 148.0 72.0 H 208.0 V 100.0 H 148.0 Z M 48.0 118.0 H 108.0 V 146.0 H 48.0 Z M 148.0 118.0 H 208.0 V 146.0 H 148.0 Z M 48.0 164.0 H 108.0 V 192.0 H 48.0 Z M 148.0 164.0 H 208.0 V 192.0 H 148.0 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 114 48 H 142 V 184 L 128 212 L 114 184 Z"/>
+  </g>
+</svg>

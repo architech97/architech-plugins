@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
-<title id="title">ArchiTECH Grid app icon</title>
-<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
-<g id="symbol" transform="translate(-1.33 -0.61) scale(1.0256)"><path fill="#88E4AB" d="M13 13h10v16H13zm15 0h10v16H28zm15 0h9v16h-9zm-30 21h10v16H13zm15 0h10v16H28z"/><path fill="#F1EFEA" d="M43 34h9v11h-9z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Grid app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#4FD1A0" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(0.0 0.0) scale(1.0000)">
+    <path fill="#4FD1A0" fill-rule="evenodd" d="M 52.0 52.0 H 94.0 V 94.0 H 52.0 Z M 107.0 52.0 H 149.0 V 94.0 H 107.0 Z M 52.0 107.0 H 94.0 V 149.0 H 52.0 Z M 107.0 107.0 H 149.0 V 149.0 H 107.0 Z M 52.0 162.0 H 94.0 V 204.0 H 52.0 Z M 107.0 162.0 H 149.0 V 204.0 H 107.0 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 162.0 52.0 H 204.0 V 94.0 H 162.0 Z M 162.0 107.0 H 204.0 V 149.0 H 162.0 Z M 162.0 162.0 H 204.0 V 204.0 H 162.0 Z"/>
+  </g>
 </svg>

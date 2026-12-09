@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH SuperCloud app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#818CF8" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(4.9 2.0) scale(0.9620)">
+    <path fill="#818CF8" fill-rule="evenodd" d="M 52 128 A 76 76 0 0 1 204 128 H 172 A 44 44 0 0 0 84 128 Z M 52 148 H 204 V 176 H 52 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 128 96 L 160 128 H 96 Z M 128 210 L 96 184 H 160 Z"/>
+  </g>
+</svg>

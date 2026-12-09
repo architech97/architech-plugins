@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
-<title id="title">ArchiTECH Sound app icon</title>
-<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
-<g id="symbol" transform="translate(0.00 -0.30) scale(1.0000)"><path fill="#82E9CF" d="M12 27H19V37H12ZM23 19H30V45H23ZM34 13H41V51H34ZM45 23H52V41H45Z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Sound app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#AE92FF" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(6.4 6.4) scale(0.9500)">
+    <path fill="#AE92FF" fill-rule="evenodd" d="M 50.0 102.0 H 72.0 V 154.0 H 50.0 Z M 84.0 72.0 H 106.0 V 184.0 H 84.0 Z M 150.0 72.0 H 172.0 V 184.0 H 150.0 Z M 184.0 102.0 H 206.0 V 154.0 H 184.0 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 117.0 48.0 H 139.0 V 208.0 H 117.0 Z"/>
+  </g>
 </svg>

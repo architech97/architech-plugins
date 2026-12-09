@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Y-App app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#F0BA54" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(3.3 5.2) scale(0.9744)">
+    <path fill="#F0BA54" fill-rule="evenodd" d="M 54 52 H 94 L 128 110.9 L 162 52 H 202 L 146 149 V 204 H 110 V 149 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 128.0 48.0 L 146.0 66.0 L 128.0 84.0 L 110.0 66.0 Z"/>
+  </g>
+</svg>

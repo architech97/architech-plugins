@@ -146,7 +146,7 @@ function Footer() {
           <Link to="/plugins/architech-i3d">ArchiTECH I3D</Link>
           <Link to="/plugins/architech-assistant">ArchiTECH Assistant</Link>
           <Link to="/plugins?suite=ai">ArchiTECH MCP Connector</Link>
-          <Link to="/#software">ArchiTECH Software</Link>
+          <Link to="/#software">ArchiTECH Platform</Link>
         </div>
       </div>
       <div className="ax-foot-base">

@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
-<title id="title">ArchiTECH Scene app icon</title>
-<rect id="tile" x=".5" y=".5" width="63" height="63" rx="13" fill="#121315" stroke="#2E3137" stroke-width="1"/>
-<g id="symbol" transform="translate(2.91 2.61) scale(0.9091)"><path fill="#EEBAFF" d="M10 11h15v5H15v10h-5zm29 0h15v15h-5V16H39zM10 38h5v10h10v5H10zm39 0h5v15H39v-5h10z"/><path fill="#F1EFEA" d="m32 19 13 19H19z"/><path fill="#EEBAFF" d="m32 29 6 9H26z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Scene app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#FF8663" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(6.4 6.4) scale(0.9500)">
+    <path fill="#FF8663" fill-rule="evenodd" d="M 48 48 H 104 V 72 H 72 V 104 H 48 Z M 152 48 H 208 V 104 H 184 V 72 H 152 Z M 48 152 H 72 V 184 H 104 V 208 H 48 Z M 184 152 H 208 V 208 H 152 V 184 H 184 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 128 84.9 L 176 168 H 80 Z M 128 119.9 L 106 158 H 150 Z"/>
+  </g>
 </svg>

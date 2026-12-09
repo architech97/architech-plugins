@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Energy Studio app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#F0BA54" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(6.4 8.3) scale(0.9500)">
+    <path fill="#F0BA54" fill-rule="evenodd" d="M 48 128 L 128 48 L 208 128 V 164 L 128 84 L 48 164 Z M 56 178 H 200 V 204 H 56 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 136 100 L 102 142 H 126 L 120 172 L 154 130 H 130 Z"/>
+  </g>
+</svg>

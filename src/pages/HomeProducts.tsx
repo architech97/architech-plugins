@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { PRODUCTS, productBySlug } from '../data/catalog'
 import type { DialogShot } from '../data/types'
@@ -7,14 +7,24 @@ import { StepTicks } from '../components/StepTicks'
 import { asset } from '../components/Brand'
 import { dialogAlt, imageProps } from '../components/dialogImage'
 import { ConnectorFlow } from '../components/blueprint/ConnectorFlow'
-import { SUITE, SUITE_APPS, SUITE_COUNT, type SuiteApp } from '../data/suite'
+import {
+  PLATFORM_HUB_PREVIEW,
+  SUITE,
+  SUITE_APPS,
+  SUITE_COUNT,
+  SUITE_DESKTOP_COUNT,
+  SUITE_PILLARS,
+  SUITE_WEB_COUNT,
+  type SuiteApp,
+  type SuitePillar,
+} from '../data/suite'
 import { CONTACT } from '../data/contact'
 
 /**
  * The five things on this page, as a plain index under the hero. It is the page's own navigation.
  */
 export const SHEET_INDEX = [
-  { id: 'software', name: 'ArchiTECH Software' },
+  { id: 'software', name: 'ArchiTECH Platform' },
   { id: 'i3d', name: 'ArchiTECH I3D' },
   { id: 'mcp', name: 'ArchiTECH MCP' },
   { id: 'assistant', name: 'ArchiTECH Assistant' },
@@ -182,45 +192,76 @@ export function I3dShowcase() {
 function SuiteEntry({ app }: { app: SuiteApp }) {
   return <>
     <img src={asset('media/suite/' + app.key + '.svg')} width="48" height="48" alt="" loading="lazy" />
-    <span><b>{app.name}</b>{app.use}</span>
+    <span><b>{app.name}{app.kind === 'Web' && <i className="suite-kind">Web</i>}</b>{app.use}</span>
   </>
 }
 
-/** The apps with a recording, in the order the board lists them; the launcher opens the tour. */
-const TOUR = [SUITE_APPS.find((a) => a.key === 'launcher')!, ...SUITE.flatMap((g) => g.apps).filter((a) => a.teaser && a.key !== 'launcher')]
+/** Platform Hub opens the tour, followed by live captures and recorded app windows. */
+const TOUR: SuiteApp[] = [
+  PLATFORM_HUB_PREVIEW,
+  ...SUITE.flatMap((g) => g.apps).filter((a) => (a.teaser || a.still) && a.key !== 'launcher'),
+  SUITE_APPS.find((a) => a.key === 'launcher')!,
+]
 const TOUR_HOLD = 5000
 
 export function SoftwareShowcase() {
-  const mail = `mailto:${CONTACT.email}?subject=ArchiTECH%20Software%20early%20access`
-  // A glimpse of every app in turn, a few seconds each, until the reader picks one.
+  const mail = `mailto:${CONTACT.email}?subject=ArchiTECH%20Platform%20enquiry`
+  const [pillar, setPillar] = useState<'All' | SuitePillar>('All')
   const tour = useAutoStep(TOUR.length, { hold: TOUR_HOLD, whenVisible: .3 })
   const viewer = useRef<HTMLDivElement>(null)
   const current = TOUR[tour.index]
+  const visibleGroups = pillar === 'All' ? SUITE : SUITE.filter((g) => g.pillar === pillar)
+
   const choose = (app: SuiteApp) => {
-    tour.go(TOUR.indexOf(app))
-    // On a narrow screen the player sits above the list: bring it back into view.
+    const idx = TOUR.findIndex((item) => item.key === app.key)
+    if (idx >= 0) tour.go(idx)
     const box = viewer.current?.getBoundingClientRect()
     if (box && (box.top < 0 || box.bottom > innerHeight)) {
       viewer.current!.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }
   }
+
   return (
     <section className="showcase software" id="software" data-continuity-bg="paper-2" aria-labelledby="software-title">
       <div className="wrap-wide">
-        <SheetHead id="software" title="ArchiTECH Software">
-          <p>{SUITE_COUNT} Windows apps for the rest of an architect’s day: drafting and BIM, coordination, images, film, documents and accounts. One launcher installs, updates and opens them all.</p>
-          <p className="showcase-note">Built on open-source projects, each credited inside its app. Private builds for now.</p>
-          <div className="showcase-actions"><a className="btn btn-primary" href={mail}>Ask for early access</a></div>
+        <SheetHead id="software" title="ArchiTECH Platform">
+          <p>{SUITE_COUNT} applications — {SUITE_DESKTOP_COUNT} Windows desktop apps and {SUITE_WEB_COUNT} web tools — unified under one native Rust launcher across BIM, CAD, structural engineering, 3D modelling, documents, creative media, finance and AI.</p>
+          <p className="showcase-note">Built on open-source projects, each credited inside its app. Private desktop builds for now.</p>
+          <div className="showcase-actions"><a className="btn btn-primary" href={mail}>Write about the platform</a></div>
         </SheetHead>
+
+        <div className="suite-pillars" role="group" aria-label="Filter ArchiTECH Platform by discipline">
+          <button type="button" aria-pressed={pillar === 'All'} onClick={() => setPillar('All')}>
+            All <i>{SUITE_COUNT}</i>
+          </button>
+          {SUITE_PILLARS.map((p) => {
+            const count = SUITE.filter((g) => g.pillar === p).reduce((n, g) => n + g.apps.length, 0)
+            return (
+              <button type="button" key={p} aria-pressed={pillar === p} onClick={() => setPillar(p)}>
+                {p} <i>{count}</i>
+              </button>
+            )
+          })}
+          <button
+            type="button"
+            className="suite-hub-btn"
+            aria-pressed={current.key === PLATFORM_HUB_PREVIEW.key}
+            aria-controls="suite-teaser"
+            onClick={() => choose(PLATFORM_HUB_PREVIEW)}
+          >
+            Platform launcher view
+          </button>
+        </div>
+
         <div className="suite-stage">
           <div className="suite-board">
-            {SUITE.map((group) => (
+            {visibleGroups.map((group) => (
               <section className="suite-group" key={group.title} aria-label={group.title}>
-                <h3>{group.title}</h3>
+                <h3>{group.title} <i>{group.apps.length}</i></h3>
                 <ul>
                   {group.apps.map((app) => (
                     <li key={app.key}>
-                      {app.teaser
+                      {(app.teaser || app.still)
                         ? <button type="button" aria-pressed={current.key === app.key} aria-controls="suite-teaser" onClick={() => choose(app)}><SuiteEntry app={app} /></button>
                         : <div><SuiteEntry app={app} /></div>}
                     </li>
@@ -230,9 +271,26 @@ export function SoftwareShowcase() {
             ))}
           </div>
           <div className="suite-viewer" id="suite-teaser" ref={(el) => { viewer.current = el; tour.ref.current = el }} {...tour.hover}>
-            <DemoClip key={current.key} name={current.key} dir="media/suite/clips/" size={[1280, 800]}
-              label={'Screen recording: ArchiTECH ' + current.name + ', ' + current.use.toLowerCase()}
-              caption={<><b>{current.name}</b> {current.use}. {tour.running ? 'Each app plays in turn; choose one to stay on it.' : 'Choose another app to see it.'}</>} />
+            {current.still ? (
+              <figure className="demo-clip suite-still">
+                <img
+                  key={current.key}
+                  src={asset('media/suite/' + current.still)}
+                  width={current.stillSize?.[0] ?? 1280}
+                  height={current.stillSize?.[1] ?? 800}
+                  alt={'ArchiTECH ' + current.name + ' workstation window: ' + current.use}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  <b>{current.name}</b> {current.use}. {tour.running ? 'Each highlighted app plays in turn; choose one to stay on it.' : 'Choose another app to see it.'}
+                </figcaption>
+              </figure>
+            ) : (
+              <DemoClip key={current.key} name={current.key} dir="media/suite/clips/" size={[1280, 800]}
+                label={'Screen recording: ArchiTECH ' + current.name + ', ' + current.use.toLowerCase()}
+                caption={<><b>{current.name}</b> {current.use}. {tour.running ? 'Each highlighted app plays in turn; choose one to stay on it.' : 'Choose another app to see it.'}</>} />
+            )}
             <StepTicks count={TOUR.length} index={tour.index} running={tour.running} hold={tour.hold} />
           </div>
         </div>

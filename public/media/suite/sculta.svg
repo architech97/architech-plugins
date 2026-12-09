@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Sculta app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#FF8663" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(6.4 6.4) scale(0.9500)">
+    <path fill="#FF8663" fill-rule="evenodd" d="M 56 96 L 92 116.8 V 158.4 L 122 175.7 V 208 L 56 169.9 Z M 200 96 L 164 116.8 V 158.4 L 134 175.7 V 208 L 200 169.9 Z M 128 48 L 194 86.1 L 160 105.7 L 128 87.3 L 96 105.7 L 62 86.1 Z"/>
+    <path fill="#F3F1EC" fill-rule="evenodd" d="M 128 100 L 156 116.2 V 148.5 L 128 164.7 L 100 148.5 V 116.2 Z"/>
+  </g>
+</svg>

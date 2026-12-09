@@ -318,9 +318,19 @@ main .catalog-task-heading h2, main .catalog-filter-heading strong, main .pcard 
 }
 
 /* The suite board: every app by its own icon, grouped by the work it does. */
+.suite-pillars { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.suite-pillars button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; font: 400 .88rem/1 var(--sans); color: var(--text-2); background: none; border: 1px solid var(--line); cursor: pointer; transition: background var(--t-ui, .2s), border-color var(--t-ui, .2s), color var(--t-ui, .2s); }
+.suite-pillars button i { font-style: normal; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.suite-pillars button:hover { background: var(--bp-soft); border-color: var(--line-strong); color: var(--text); }
+.suite-pillars button[aria-pressed="true"] { border-color: var(--bp-hi); background: var(--bp-soft); color: var(--text); font-weight: 500; }
+.suite-pillars button:focus-visible { outline: 2px solid var(--bp-hi); outline-offset: 2px; }
+.suite-pillars .suite-hub-btn { margin-left: auto; }
+@media (max-width: 900px) { .suite-pillars .suite-hub-btn { margin-left: 0; } }
+
 .suite-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line); margin-bottom: clamp(32px, 5vw, 56px); }
 .suite-group { padding: 18px 18px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.suite-group h3 { margin: 0 0 12px; font-weight: 500; font-size: .86rem; color: var(--muted); }
+.suite-group h3 { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 12px; font-weight: 500; font-size: .86rem; color: var(--muted); }
+.suite-group h3 i { font-style: normal; font-size: .78rem; font-variant-numeric: tabular-nums; }
 .suite-group ul { list-style: none; margin: 0; padding: 0; }
 .suite-group li > * { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; width: 100%; padding: 8px 10px; margin: 0 -10px; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-left: 2px solid transparent; }
 .suite-group li > button { cursor: pointer; }
@@ -328,10 +338,12 @@ main .catalog-task-heading h2, main .catalog-filter-heading strong, main .pcard 
 .suite-group li > button[aria-pressed="true"] { border-left-color: var(--bp-hi); background: var(--bp-soft); }
 .suite-group li > button:focus-visible { outline: 2px solid var(--bp-hi); outline-offset: -2px; }
 .suite-group li > div span { color: var(--muted); }
+.suite-kind { display: inline-block; margin-left: 6px; padding: 1px 5px; font-style: normal; font-size: .7rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong); vertical-align: 1px; }
 .suite-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
 .suite-stage .suite-board { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
 .suite-viewer { position: sticky; top: 88px; }
 .suite-viewer figcaption b { color: var(--text); font-weight: 500; }
+.suite-still img { display: block; width: 100%; height: auto; background: var(--deep); border: 1px solid var(--line-strong); }
 @media (max-width: 1000px) {
   .suite-stage { grid-template-columns: 1fr; }
   .suite-viewer { order: -1; position: static; }
