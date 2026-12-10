@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { PRODUCTS, productBySlug } from '../data/catalog'
 import type { DialogShot } from '../data/types'
@@ -10,7 +10,6 @@ import { ConnectorFlow } from '../components/blueprint/ConnectorFlow'
 import {
   PLATFORM_HUB_PREVIEW,
   SUITE,
-  SUITE_APPS,
   SUITE_COUNT,
   SUITE_DESKTOP_COUNT,
   SUITE_PILLARS,
@@ -196,30 +195,164 @@ function SuiteEntry({ app }: { app: SuiteApp }) {
   </>
 }
 
-/** Platform Hub opens the tour, followed by live captures and recorded app windows. */
-const TOUR: SuiteApp[] = [
-  PLATFORM_HUB_PREVIEW,
-  ...SUITE.flatMap((g) => g.apps).filter((a) => (a.teaser || a.still) && a.key !== 'launcher'),
-  SUITE_APPS.find((a) => a.key === 'launcher')!,
-]
 const TOUR_HOLD = 5000
+
+const groupsForPillar = (p: SuitePillar) => SUITE.filter((g) => g.pillar === p)
+const previewAppsOf = (apps: readonly SuiteApp[]) => apps.filter((a) => a.teaser || a.still)
+
+function SuiteStagePanel({
+  group,
+  initialKey,
+  manualStart,
+  onCurrentChange,
+}: {
+  group: (typeof SUITE)[number]
+  initialKey: string | null
+  manualStart: boolean
+  onCurrentChange: (key: string) => void
+}) {
+  const activeTour = useMemo<SuiteApp[]>(
+    () => [PLATFORM_HUB_PREVIEW, ...previewAppsOf(group.apps)],
+    [group],
+  )
+  const initialIndex = useMemo(() => {
+    if (!initialKey) return 0
+    const idx = activeTour.findIndex((item) => item.key === initialKey)
+    return idx >= 0 ? idx : 0
+  }, [activeTour, initialKey])
+
+  const tour = useAutoStep(activeTour.length, {
+    hold: TOUR_HOLD,
+    whenVisible: .3,
+    initial: initialIndex,
+    autoStart: !manualStart,
+  })
+  const viewer = useRef<HTMLDivElement>(null)
+  const current = activeTour[tour.index] ?? PLATFORM_HUB_PREVIEW
+
+  useEffect(() => {
+    onCurrentChange(current.key)
+  }, [current.key, onCurrentChange])
+
+  const choose = (app: SuiteApp) => {
+    const idx = activeTour.findIndex((item) => item.key === app.key)
+    if (idx >= 0) tour.go(idx, true)
+    const box = viewer.current?.getBoundingClientRect()
+    if (box && (box.top < 0 || box.bottom > innerHeight)) {
+      viewer.current!.scrollIntoView({
+        block: 'nearest',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      })
+    }
+  }
+
+  const captionHint = activeTour.length > 1
+    ? (tour.running ? 'Each highlighted app plays in turn; choose one to stay on it.' : 'Choose another app to see it.')
+    : 'All apps in this category launch directly from ArchiTECH Platform.'
+
+  return (
+    <div className="suite-stage">
+      <div className="suite-board is-single">
+        <section className="suite-group" aria-label={group.title}>
+          <h3>{group.title} <i>{group.apps.length}</i></h3>
+          <ul>
+            {group.apps.map((app) => (
+              <li key={app.key}>
+                {(app.teaser || app.still)
+                  ? <button type="button" aria-pressed={current.key === app.key} aria-controls="suite-teaser" onClick={() => choose(app)}><SuiteEntry app={app} /></button>
+                  : <div><SuiteEntry app={app} /></div>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+      <div className="suite-viewer" id="suite-teaser" ref={(el) => { viewer.current = el; tour.ref.current = el }} {...tour.hover}>
+        {current.still ? (
+          <figure className="demo-clip suite-still">
+            <img
+              key={current.key}
+              src={asset('media/suite/' + current.still)}
+              width={current.stillSize?.[0] ?? 1280}
+              height={current.stillSize?.[1] ?? 800}
+              alt={'ArchiTECH ' + current.name + ' workstation window: ' + current.use}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <b>{current.name}</b> {current.use}. {captionHint}
+            </figcaption>
+          </figure>
+        ) : (
+          <DemoClip key={current.key} name={current.key} dir="media/suite/clips/" size={[1280, 800]}
+            label={'Screen recording: ArchiTECH ' + current.name + ', ' + current.use.toLowerCase()}
+            caption={<><b>{current.name}</b> {current.use}. {captionHint}</>} />
+        )}
+        {activeTour.length > 1 && (
+          <StepTicks count={activeTour.length} index={tour.index} running={tour.running} hold={tour.hold} />
+        )}
+      </div>
+    </div>
+  )
+}
 
 export function SoftwareShowcase() {
   const mail = `mailto:${CONTACT.email}?subject=ArchiTECH%20Platform%20enquiry`
-  const [pillar, setPillar] = useState<'All' | SuitePillar>('All')
-  const tour = useAutoStep(TOUR.length, { hold: TOUR_HOLD, whenVisible: .3 })
-  const viewer = useRef<HTMLDivElement>(null)
-  const current = TOUR[tour.index]
-  const visibleGroups = pillar === 'All' ? SUITE : SUITE.filter((g) => g.pillar === pillar)
+  const [pillar, setPillar] = useState<'All' | SuitePillar>('AEC')
+  const [category, setCategory] = useState<string>(SUITE[0].title)
+  const [stagePick, setStagePick] = useState<{ key: string | null; manual: boolean; seq: number }>({
+    key: null,
+    manual: false,
+    seq: 0,
+  })
+  const [shownKey, setShownKey] = useState<string>(PLATFORM_HUB_PREVIEW.key)
 
-  const choose = (app: SuiteApp) => {
-    const idx = TOUR.findIndex((item) => item.key === app.key)
-    if (idx >= 0) tour.go(idx)
-    const box = viewer.current?.getBoundingClientRect()
-    if (box && (box.top < 0 || box.bottom > innerHeight)) {
-      viewer.current!.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-    }
+  const pillarGroups = useMemo(
+    () => (pillar === 'All' ? SUITE : groupsForPillar(pillar)),
+    [pillar],
+  )
+  const activeGroup = useMemo(
+    () => pillarGroups.find((g) => g.title === category) ?? pillarGroups[0],
+    [pillarGroups, category],
+  )
+
+  const selectPillar = (next: 'All' | SuitePillar) => {
+    setPillar(next)
+    if (next === 'All') return
+    const firstGroup = groupsForPillar(next)[0]
+    setCategory(firstGroup.title)
+    const firstPreview = previewAppsOf(firstGroup.apps)[0]?.key ?? null
+    setStagePick((s) => ({
+      key: next === 'AEC' ? null : firstPreview,
+      manual: false,
+      seq: s.seq + 1,
+    }))
   }
+
+  const selectCategory = (title: string) => {
+    setCategory(title)
+    const group = pillarGroups.find((g) => g.title === title)
+    const firstPreview = group ? (previewAppsOf(group.apps)[0]?.key ?? null) : null
+    setStagePick((s) => ({ key: firstPreview, manual: false, seq: s.seq + 1 }))
+  }
+
+  const showPlatformHub = () => {
+    if (pillar === 'All') {
+      setPillar('AEC')
+      setCategory(SUITE[0].title)
+    }
+    setStagePick((s) => ({ key: PLATFORM_HUB_PREVIEW.key, manual: true, seq: s.seq + 1 }))
+  }
+
+  const pickFromAll = (app: SuiteApp) => {
+    const owner = SUITE.find((g) => g.apps.some((a) => a.key === app.key))
+    if (!owner) return
+    setPillar(owner.pillar)
+    setCategory(owner.title)
+    setStagePick((s) => ({ key: app.key, manual: true, seq: s.seq + 1 }))
+  }
+
+  const isAll = pillar === 'All'
+  const showSubcats = !isAll && pillarGroups.length > 1
 
   return (
     <section className="showcase software" id="software" data-continuity-bg="paper-2" aria-labelledby="software-title">
@@ -231,69 +364,72 @@ export function SoftwareShowcase() {
         </SheetHead>
 
         <div className="suite-pillars" role="group" aria-label="Filter ArchiTECH Platform by discipline">
-          <button type="button" aria-pressed={pillar === 'All'} onClick={() => setPillar('All')}>
-            All <i>{SUITE_COUNT}</i>
-          </button>
           {SUITE_PILLARS.map((p) => {
             const count = SUITE.filter((g) => g.pillar === p).reduce((n, g) => n + g.apps.length, 0)
             return (
-              <button type="button" key={p} aria-pressed={pillar === p} onClick={() => setPillar(p)}>
+              <button type="button" key={p} aria-pressed={pillar === p} onClick={() => selectPillar(p)}>
                 {p} <i>{count}</i>
               </button>
             )
           })}
+          <button type="button" aria-pressed={isAll} onClick={() => selectPillar('All')}>
+            All <i>{SUITE_COUNT}</i>
+          </button>
           <button
             type="button"
             className="suite-hub-btn"
-            aria-pressed={current.key === PLATFORM_HUB_PREVIEW.key}
+            aria-pressed={!isAll && shownKey === PLATFORM_HUB_PREVIEW.key}
             aria-controls="suite-teaser"
-            onClick={() => choose(PLATFORM_HUB_PREVIEW)}
+            onClick={showPlatformHub}
           >
             Platform launcher view
           </button>
         </div>
 
-        <div className="suite-stage">
-          <div className="suite-board">
-            {visibleGroups.map((group) => (
-              <section className="suite-group" key={group.title} aria-label={group.title}>
-                <h3>{group.title} <i>{group.apps.length}</i></h3>
-                <ul>
-                  {group.apps.map((app) => (
-                    <li key={app.key}>
-                      {(app.teaser || app.still)
-                        ? <button type="button" aria-pressed={current.key === app.key} aria-controls="suite-teaser" onClick={() => choose(app)}><SuiteEntry app={app} /></button>
-                        : <div><SuiteEntry app={app} /></div>}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+        {showSubcats && (
+          <div className="suite-subcats" role="group" aria-label={`Filter ${pillar} categories`}>
+            {pillarGroups.map((g) => (
+              <button
+                type="button"
+                key={g.title}
+                aria-pressed={activeGroup.title === g.title}
+                onClick={() => selectCategory(g.title)}
+              >
+                {g.title} <i>{g.apps.length}</i>
+              </button>
             ))}
           </div>
-          <div className="suite-viewer" id="suite-teaser" ref={(el) => { viewer.current = el; tour.ref.current = el }} {...tour.hover}>
-            {current.still ? (
-              <figure className="demo-clip suite-still">
-                <img
-                  key={current.key}
-                  src={asset('media/suite/' + current.still)}
-                  width={current.stillSize?.[0] ?? 1280}
-                  height={current.stillSize?.[1] ?? 800}
-                  alt={'ArchiTECH ' + current.name + ' workstation window: ' + current.use}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>
-                  <b>{current.name}</b> {current.use}. {tour.running ? 'Each highlighted app plays in turn; choose one to stay on it.' : 'Choose another app to see it.'}
-                </figcaption>
-              </figure>
-            ) : (
-              <DemoClip key={current.key} name={current.key} dir="media/suite/clips/" size={[1280, 800]}
-                label={'Screen recording: ArchiTECH ' + current.name + ', ' + current.use.toLowerCase()}
-                caption={<><b>{current.name}</b> {current.use}. {tour.running ? 'Each highlighted app plays in turn; choose one to stay on it.' : 'Choose another app to see it.'}</>} />
-            )}
-            <StepTicks count={TOUR.length} index={tour.index} running={tour.running} hold={tour.hold} />
+        )}
+
+        {isAll ? (
+          <div className="suite-all-view">
+            <p className="suite-all-hint">All {SUITE_COUNT} applications across {SUITE.length} categories. Select any discipline above for side-by-side previews, or click a highlighted app below.</p>
+            <div className="suite-board is-all">
+              {SUITE.map((group) => (
+                <section className="suite-group" key={group.title} aria-label={group.title}>
+                  <h3>{group.title} <i>{group.apps.length}</i></h3>
+                  <ul>
+                    {group.apps.map((app) => (
+                      <li key={app.key}>
+                        {(app.teaser || app.still)
+                          ? <button type="button" onClick={() => pickFromAll(app)}><SuiteEntry app={app} /></button>
+                          : <div><SuiteEntry app={app} /></div>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <SuiteStagePanel
+            key={`${activeGroup.title}:${stagePick.seq}`}
+            group={activeGroup}
+            initialKey={stagePick.key}
+            manualStart={stagePick.manual}
+            onCurrentChange={setShownKey}
+          />
+        )}
       </div>
     </section>
   )

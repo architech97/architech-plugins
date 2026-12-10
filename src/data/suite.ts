@@ -121,7 +121,7 @@ export const SUITE: SuiteGroup[] = [
     ],
   },
   {
-    title: 'Creative, design and media',
+    title: 'Design, photo and layout',
     pillar: 'Creative',
     apps: [
       { key: 'photo', name: 'Photo', use: 'Image editing and retouching', teaser: true },
@@ -131,6 +131,12 @@ export const SUITE: SuiteGroup[] = [
       { key: 'interface', name: 'Interface', use: 'UI/UX interface design', teaser: true },
       { key: 'canvas', name: 'Canvas', use: 'AI design agent and prototyping workspace', still: 'canvas-live.webp', stillSize: [1280, 900] },
       { key: 'paint-studio', name: 'Paint Studio', use: 'Image and vector sketch markup' },
+    ],
+  },
+  {
+    title: 'Video, VFX, audio and AI',
+    pillar: 'Creative',
+    apps: [
       { key: 'film', name: 'Film', use: 'Non-linear video editing', teaser: true },
       { key: 'effects', name: 'Effects', use: 'Node-based VFX and compositing', teaser: true },
       { key: 'animate', name: 'Animate', use: '2D animation and storyboards', teaser: true },

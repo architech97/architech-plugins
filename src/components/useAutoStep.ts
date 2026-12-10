@@ -10,11 +10,11 @@ export const DIALOG_HOLD = 2600
  * `whenVisible` is how much of the display must show before it plays (1 = all of it).
  * With `onHover`, pointing at it is what starts it (a card in a list); leaving returns it to the first picture.
  */
-export function useAutoStep(count: number, { hold = DIALOG_HOLD, whenVisible = .35, enabled = true, onHover = false } = {}) {
-  const [index, setIndex] = useState(0)
+export function useAutoStep(count: number, { hold = DIALOG_HOLD, whenVisible = .35, enabled = true, onHover = false, initial = 0, autoStart = true } = {}) {
+  const [index, setIndex] = useState(initial)
   const [seen, setSeen] = useState(false)
   const [held, setHeld] = useState(false)
-  const [stopped, setStopped] = useState(false)
+  const [stopped, setStopped] = useState(!autoStart)
   const [still, setStill] = useState(false)
   const ref = useRef<HTMLElement | null>(null)
 
