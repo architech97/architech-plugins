@@ -60,10 +60,10 @@ export default function Home() {
             <p className="lead">{heroLead(counts)}</p>
             <p className="ah-honest">{windowsLine(counts.awaitingDialogNote)}</p>
             <div className="hero-cta">
-              <Link className="btn btn-primary" to="/plugins/architech-i3d#try-demo">Try I3D in your browser</Link>
+              <a className="btn btn-primary" href="#software">Explore ArchiTECH Platform</a>
               <Link className="home-secondary" to="/plugins">{browseAllLabel(counts.products)}</Link>
             </div>
-            <p className="ah-try">Also live in your browser: <Link to="/plugins/architech-assistant#try-demo">the Assistant</Link> and <Link to="/plugins/revit-mcp#try-demo">the MCP Connector</Link>.</p>
+            <p className="ah-try">Try live in your browser: <Link to="/plugins/architech-i3d#try-demo">I3D</Link>, <Link to="/plugins/architech-assistant#try-demo">the Assistant</Link> and <Link to="/plugins/revit-mcp#try-demo">the MCP Connector</Link>.</p>
           </div>
           <ResultLoop />
         </div>

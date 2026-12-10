@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ListFilter, Search, X } from 'lucide-react'
 import { useDeferredSearchParams } from '../components/useDeferredSearch'
 import { PRODUCTS, STATS, searchText } from '../data/catalog'
+import { SUITE_COUNT } from '../data/suite'
 import { SUITES, suiteById } from '../data/suites'
 import { ProductCard } from '../components/ProductCard'
 
@@ -90,7 +92,7 @@ export default function Catalog() {
           <div>
             <h1 id="catalog-title">Every tool I have built, by task</h1>
           </div>
-          <p className="lead">All {STATS.products} products, sorted by the job each one does: {STATS.revitTools} Revit add-ins in three suites, {STATS.suiteHomes} suite homes, {STATS.utilities} ribbon utility, {STATS.desktopApps} desktop apps and {STATS.connectors} connectors.</p>
+          <p className="lead">All {STATS.products} Revit and AI tools, sorted by the job each one does: {STATS.revitTools} Revit add-ins in three suites, {STATS.suiteHomes} suite homes, {STATS.utilities} ribbon utility, {STATS.desktopApps} Revit-companion apps and {STATS.connectors} connectors — alongside the {SUITE_COUNT} desktop and web apps in <Link to="/#software">ArchiTECH Platform</Link>.</p>
         </header>
 
         <div className="catalog-tasks" role="group" aria-label="Browse by task">

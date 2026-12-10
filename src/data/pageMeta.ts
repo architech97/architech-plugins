@@ -11,15 +11,15 @@ const PAGES = pages as PageRecord[]
 export type PageMeta = { title: string; description: string }
 
 const home: PageMeta = {
-  title: 'ArchiTECH Automation | BIM tools by Navneet Singh',
+  title: 'ArchiTECH Automation | Platform & BIM tools by Navneet Singh',
   // under ~155 characters, so search results show it whole
-  description: `${counts.products} BIM tools by Navneet Singh: Revit add-ins, desktop apps and connectors, each shown through its real windows.`,
+  description: `ArchiTECH Platform (${counts.platformApps} apps), ${counts.revitTools} Revit add-ins and ${counts.connectors} AI connectors by Navneet Singh, shown through real windows.`,
 }
 
 const STATIC: Record<string, PageMeta> = {
   plugins: {
     title: 'All tools' + SUFFIX,
-    description: `All ${counts.products} products, sorted by the job each one does. ${counts.catalogue}.`,
+    description: `All ${counts.products} Revit and AI catalogue tools, sorted by the job each one does. ${counts.catalogue}.`,
   },
   connect: {
     title: 'Get in touch' + SUFFIX,

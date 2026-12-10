@@ -5,6 +5,7 @@ import { EXTRAS } from './extras'
 import { BROWSER_DEMOS } from './liveDemos'
 import { PROBLEMS } from './problems'
 import { RIBBON_PRODUCTS } from './ribbonProducts'
+import { SUITE_COUNT, SUITE_DESKTOP_COUNT, SUITE_PILLARS, SUITE_WEB_COUNT } from './suite'
 import type { DialogShot, Product } from './types'
 
 /** Dialog page addresses that differ from the product slug (kept so existing links keep working). */
@@ -159,6 +160,10 @@ export const STATS = {
   utilities,
   desktopApps,
   connectors,
+  platformApps: SUITE_COUNT,
+  platformDesktopApps: SUITE_DESKTOP_COUNT,
+  platformWebApps: SUITE_WEB_COUNT,
+  platformDisciplines: SUITE_PILLARS.length,
   suiteTools: (suite: string) => tools.filter((t) => t.suite === suite).length,
   /** Distinct dialogs shown; a dialog pictured in several states counts once. */
   dialogs: new Set(shown.map((d) => d.id)).size,

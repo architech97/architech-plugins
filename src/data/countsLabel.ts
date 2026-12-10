@@ -6,6 +6,10 @@ export interface CatalogueCounts {
   utilities: number
   desktopApps: number
   connectors: number
+  platformApps?: number
+  platformDesktopApps?: number
+  platformWebApps?: number
+  platformDisciplines?: number
 }
 
 export function catalogueSentence(counts: CatalogueCounts) {
@@ -14,20 +18,22 @@ export function catalogueSentence(counts: CatalogueCounts) {
 }
 
 export function browseAllLabel(products: number) {
-  return `Browse all ${products} products`
+  return `Browse ${products} Revit & AI tools`
 }
 
 /**
- * Navneet's hero sentence. The connector count is the design-app count:
- * one connector each for Revit, Rhino, SketchUp, AutoCAD and Blender.
+ * Navneet's hero sentence: ArchiTECH Platform alongside the Revit add-ins and
+ * one AI MCP connector each for Revit, Rhino, SketchUp, AutoCAD and Blender.
  */
 export function heroLead(counts: CatalogueCounts) {
-  return `${counts.revitTools} Revit add-ins I designed and built for sheets, parameters and model checks, plus ${counts.desktopApps} desktop apps and AI connectors for ${counts.connectors} design apps.`
+  const platformApps = counts.platformApps ?? 55
+  const disciplines = counts.platformDisciplines ?? 6
+  return `ArchiTECH Platform (${platformApps} unified apps across ${disciplines} disciplines), plus ${counts.revitTools} Revit add-ins for sheets, parameters and model checks, and AI connectors for ${counts.connectors} design apps.`
 }
 
-/** Revit windows are on the site. Connector pictures that are not yet captured stay named. */
+/** Platform apps and Revit windows are on the site. Connector pictures that are not yet captured stay named. */
 export function windowsLine(note: string) {
-  const shown = 'Each Revit add-in is shown through its real windows.'
+  const shown = 'Platform apps are shown through live captures and recordings; each Revit add-in through its real windows.'
   return note ? `${shown} ${note}` : shown
 }
 
@@ -48,8 +54,12 @@ export const COUNT_DEFINITIONS = {
   revitTools: 'Revit add-ins on the Arch Folio, Arch Forge and Arch Sentinel ribbons. Suite home windows, the point-cloud toggle, desktop apps and connectors are not included.',
   suiteHomes: 'The Folio Home, Forge Home and Sentinel Home windows.',
   utilities: 'Ribbon utilities that are not add-ins. Currently the Point Cloud On/Off toggle.',
-  desktopApps: 'Desktop applications: ArchiTECH I3D and ArchiTECH Assistant.',
+  desktopApps: 'Revit-companion desktop applications in the tool catalogue: ArchiTECH I3D and ArchiTECH Assistant.',
   connectors: 'MCP connectors for Revit, Rhino, SketchUp, AutoCAD and Blender.',
+  platformApps: 'Unified desktop and web applications in ArchiTECH Platform across all six disciplines.',
+  platformDesktopApps: 'Windows desktop applications inside ArchiTECH Platform.',
+  platformWebApps: 'Web tools linked inside ArchiTECH Platform.',
+  platformDisciplines: 'Separated discipline pillars inside ArchiTECH Platform (AEC, 3D, Docs, Creative, Finance, AI & System).',
   productsWithDialogs: 'Products with at least one real dialog picture on the site.',
   galleryPages: 'Dialog gallery pages. One per product that has dialog pictures. This is not a count of browser demos.',
   demos: 'Same number as galleryPages. Kept so existing readers of stats.json keep working. It counts products with a dialog gallery, not browser demos.',
