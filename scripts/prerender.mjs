@@ -41,6 +41,7 @@ const HOME_CLASS_SOURCES = [
   'src/pages/Home.tsx',
   'src/pages/HomeSections.tsx',
   'src/pages/HomeProducts.tsx',
+  'src/components/InteractivePlatformPanel.tsx',
   'src/components/DialogGallery.tsx',
   'src/components/Layout.tsx',
   'src/components/Brand.tsx',

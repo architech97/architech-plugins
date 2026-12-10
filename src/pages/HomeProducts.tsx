@@ -7,6 +7,7 @@ import { StepTicks } from '../components/StepTicks'
 import { asset } from '../components/Brand'
 import { dialogAlt, imageProps } from '../components/dialogImage'
 import { ConnectorFlow } from '../components/blueprint/ConnectorFlow'
+import { InteractivePlatformPanel } from '../components/InteractivePlatformPanel'
 import {
   PLATFORM_HUB_PREVIEW,
   SUITE,
@@ -198,21 +199,22 @@ function SuiteEntry({ app }: { app: SuiteApp }) {
 const TOUR_HOLD = 5000
 
 const groupsForPillar = (p: SuitePillar) => SUITE.filter((g) => g.pillar === p)
-const previewAppsOf = (apps: readonly SuiteApp[]) => apps.filter((a) => a.teaser || a.still)
 
 function SuiteStagePanel({
   group,
   initialKey,
   manualStart,
   onCurrentChange,
+  onOpenInteractiveLauncher,
 }: {
   group: (typeof SUITE)[number]
   initialKey: string | null
   manualStart: boolean
   onCurrentChange: (key: string) => void
+  onOpenInteractiveLauncher: () => void
 }) {
   const activeTour = useMemo<SuiteApp[]>(
-    () => [PLATFORM_HUB_PREVIEW, ...previewAppsOf(group.apps)],
+    () => [PLATFORM_HUB_PREVIEW, ...group.apps],
     [group],
   )
   const initialIndex = useMemo(() => {
@@ -246,9 +248,9 @@ function SuiteStagePanel({
     }
   }
 
-  const captionHint = activeTour.length > 1
-    ? (tour.running ? 'Each highlighted app plays in turn; choose one to stay on it.' : 'Choose another app to see it.')
-    : 'All apps in this category launch directly from ArchiTECH Platform.'
+  const captionHint = tour.running
+    ? 'Live slideshow stepping through every app in this category; click any app to stay on it.'
+    : 'Choose any app on the left or step through the slideshow.'
 
   return (
     <div className="suite-stage">
@@ -258,38 +260,59 @@ function SuiteStagePanel({
           <ul>
             {group.apps.map((app) => (
               <li key={app.key}>
-                {(app.teaser || app.still)
-                  ? <button type="button" aria-pressed={current.key === app.key} aria-controls="suite-teaser" onClick={() => choose(app)}><SuiteEntry app={app} /></button>
-                  : <div><SuiteEntry app={app} /></div>}
+                <button
+                  type="button"
+                  aria-pressed={current.key === app.key}
+                  aria-controls="suite-teaser"
+                  onClick={() => choose(app)}
+                >
+                  <SuiteEntry app={app} />
+                </button>
               </li>
             ))}
           </ul>
         </section>
       </div>
       <div className="suite-viewer" id="suite-teaser" ref={(el) => { viewer.current = el; tour.ref.current = el }} {...tour.hover}>
-        {current.still ? (
-          <figure className="demo-clip suite-still">
-            <img
-              key={current.key}
-              src={asset('media/suite/' + current.still)}
-              width={current.stillSize?.[0] ?? 1280}
-              height={current.stillSize?.[1] ?? 800}
-              alt={'ArchiTECH ' + current.name + ' workstation window: ' + current.use}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>
-              <b>{current.name}</b> {current.use}. {captionHint}
-            </figcaption>
-          </figure>
-        ) : (
-          <DemoClip key={current.key} name={current.key} dir="media/suite/clips/" size={[1280, 800]}
-            label={'Screen recording: ArchiTECH ' + current.name + ', ' + current.use.toLowerCase()}
-            caption={<><b>{current.name}</b> {current.use}. {captionHint}</>} />
-        )}
-        {activeTour.length > 1 && (
-          <StepTicks count={activeTour.length} index={tour.index} running={tour.running} hold={tour.hold} />
-        )}
+        <DemoClip
+          key={current.key}
+          name={current.key}
+          dir="media/suite/clips/"
+          size={[1280, 800]}
+          label={
+            current.key === PLATFORM_HUB_PREVIEW.key
+              ? 'Combined live showreel of all 55 ArchiTECH Platform applications'
+              : 'Live animated demo: ArchiTECH ' + current.name + ', ' + current.use.toLowerCase()
+          }
+          caption={<><b>{current.name}</b> {current.use}. {captionHint}</>}
+        />
+        <StepTicks count={activeTour.length} index={tour.index} running={tour.running} hold={tour.hold} />
+        <div className="suite-viewer-bar" role="group" aria-label="Slideshow controls">
+          <button type="button" onClick={() => tour.go(tour.index - 1, true)} aria-label="Previous demo">‹ Prev</button>
+          <span className="suite-pos">{tour.index + 1} / {activeTour.length}</span>
+          <button type="button" onClick={() => tour.go(tour.index + 1, true)} aria-label="Next demo">Next ›</button>
+          <button
+            type="button"
+            aria-pressed={tour.running}
+            onClick={() => (tour.running ? tour.go(tour.index, true) : tour.reset())}
+          >
+            {tour.running ? 'Pause slideshow' : 'Play slideshow'}
+          </button>
+          <button
+            type="button"
+            aria-pressed={current.key === PLATFORM_HUB_PREVIEW.key}
+            onClick={() => tour.go(0, true)}
+          >
+            All-55 Showreel
+          </button>
+          <button
+            type="button"
+            className="suite-open-hub"
+            onClick={onOpenInteractiveLauncher}
+          >
+            Open interactive launcher
+          </button>
+        </div>
       </div>
     </div>
   )
@@ -320,9 +343,9 @@ export function SoftwareShowcase() {
     if (next === 'All') return
     const firstGroup = groupsForPillar(next)[0]
     setCategory(firstGroup.title)
-    const firstPreview = previewAppsOf(firstGroup.apps)[0]?.key ?? null
+    const firstApp = firstGroup.apps[0]?.key ?? null
     setStagePick((s) => ({
-      key: next === 'AEC' ? null : firstPreview,
+      key: next === 'AEC' ? null : firstApp,
       manual: false,
       seq: s.seq + 1,
     }))
@@ -331,24 +354,16 @@ export function SoftwareShowcase() {
   const selectCategory = (title: string) => {
     setCategory(title)
     const group = pillarGroups.find((g) => g.title === title)
-    const firstPreview = group ? (previewAppsOf(group.apps)[0]?.key ?? null) : null
-    setStagePick((s) => ({ key: firstPreview, manual: false, seq: s.seq + 1 }))
+    const firstApp = group?.apps[0]?.key ?? null
+    setStagePick((s) => ({ key: firstApp, manual: false, seq: s.seq + 1 }))
   }
 
-  const showPlatformHub = () => {
+  const showPlatformReel = () => {
     if (pillar === 'All') {
       setPillar('AEC')
       setCategory(SUITE[0].title)
     }
     setStagePick((s) => ({ key: PLATFORM_HUB_PREVIEW.key, manual: true, seq: s.seq + 1 }))
-  }
-
-  const pickFromAll = (app: SuiteApp) => {
-    const owner = SUITE.find((g) => g.apps.some((a) => a.key === app.key))
-    if (!owner) return
-    setPillar(owner.pillar)
-    setCategory(owner.title)
-    setStagePick((s) => ({ key: app.key, manual: true, seq: s.seq + 1 }))
   }
 
   const isAll = pillar === 'All'
@@ -359,7 +374,7 @@ export function SoftwareShowcase() {
       <div className="wrap-wide">
         <SheetHead id="software" title="ArchiTECH Platform">
           <p>{SUITE_COUNT} applications — {SUITE_DESKTOP_COUNT} Windows desktop apps and {SUITE_WEB_COUNT} web tools — unified under one native Rust launcher across BIM, CAD, structural engineering, 3D modelling, documents, creative media, finance and AI.</p>
-          <p className="showcase-note">Built on open-source projects, each credited inside its app. Private desktop builds for now.</p>
+          <p className="showcase-note">Built on open-source projects, each credited inside its app. Click any app for its live animated demo, or select All {SUITE_COUNT} to use the interactive launcher.</p>
           <div className="showcase-actions"><a className="btn btn-primary" href={mail}>Write about the platform</a></div>
         </SheetHead>
 
@@ -380,9 +395,9 @@ export function SoftwareShowcase() {
             className="suite-hub-btn"
             aria-pressed={!isAll && shownKey === PLATFORM_HUB_PREVIEW.key}
             aria-controls="suite-teaser"
-            onClick={showPlatformHub}
+            onClick={showPlatformReel}
           >
-            Platform launcher view
+            All-{SUITE_COUNT} showreel
           </button>
         </div>
 
@@ -402,25 +417,7 @@ export function SoftwareShowcase() {
         )}
 
         {isAll ? (
-          <div className="suite-all-view">
-            <p className="suite-all-hint">All {SUITE_COUNT} applications across {SUITE.length} categories. Select any discipline above for side-by-side previews, or click a highlighted app below.</p>
-            <div className="suite-board is-all">
-              {SUITE.map((group) => (
-                <section className="suite-group" key={group.title} aria-label={group.title}>
-                  <h3>{group.title} <i>{group.apps.length}</i></h3>
-                  <ul>
-                    {group.apps.map((app) => (
-                      <li key={app.key}>
-                        {(app.teaser || app.still)
-                          ? <button type="button" onClick={() => pickFromAll(app)}><SuiteEntry app={app} /></button>
-                          : <div><SuiteEntry app={app} /></div>}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          </div>
+          <InteractivePlatformPanel />
         ) : (
           <SuiteStagePanel
             key={`${activeGroup.title}:${stagePick.seq}`}
@@ -428,6 +425,7 @@ export function SoftwareShowcase() {
             initialKey={stagePick.key}
             manualStart={stagePick.manual}
             onCurrentChange={setShownKey}
+            onOpenInteractiveLauncher={() => selectPillar('All')}
           />
         )}
       </div>
