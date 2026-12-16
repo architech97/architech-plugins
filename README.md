@@ -14,6 +14,23 @@ three browser demos (I3D, the Assistant and the Revit MCP Connector). `demos` is
 Each Revit add-in is shown through its real dialogs. The AutoCAD, Blender, Rhino and SketchUp connectors do not
 have dialog pictures yet; their pages say so, and the coverage page names them.
 
+<!-- architech-docs-motion:v1 -->
+<p align="center"><img src=".github/architech-brand/readme-motion.svg" width="840" alt="BIM plugin catalogue. Browse the tools and see how their interfaces are documented. Browse, Inspect, Develop."></p>
+
+Browse the tools and see how their interfaces are documented.
+
+<details>
+<summary><b>Explore this project</b></summary>
+
+**Browse → Inspect → Develop**
+
+- [What is in this repository](#what-is-in-this-repository)
+- [Updating the dialog pictures](#updating-the-dialog-pictures)
+- [Develop](#develop)
+
+</details>
+<!-- /architech-docs-motion:v1 -->
+
 The primary site is [architechdesign.in/automation/](https://architechdesign.in/automation/).
 The [GitHub Pages preview](https://architech97.github.io/architech-plugins/) remains available for existing links and is marked `noindex`.
 
