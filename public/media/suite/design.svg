@@ -3,8 +3,14 @@
   <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
   <path id="chamfer" fill="#AE92FF" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
   <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
-  <g id="symbol" transform="translate(0.0 0.0) scale(1.0000)">
-    <path fill="#AE92FF" fill-rule="evenodd" d="M 52.0 52.0 H 118.0 V 146.0 H 52.0 Z M 52.0 162.0 H 118.0 V 204.0 H 52.0 Z"/>
-    <path fill="#F3F1EC" fill-rule="evenodd" d="M 134.0 52.0 H 204.0 V 204.0 H 134.0 Z"/>
+  <g id="symbol" transform="translate(15.6 18) scale(2.20)">
+    <path fill="#F1EFEA" d="M8 87.3 L51.06 12.70 A86.14 86.14 0 0 1 94.14 87.3 A140 140 0 0 0 64 28.17 L53.96 28.17 L24.03 80.01 L28.24 87.3 Z"/>
+    <path fill="#AE92FF" fill-rule="evenodd" d="M45.8 49.8 H75 V66.6 H45.8 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M45.8 70 H59 V73.5 H45.8 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M45.8 76.9 H59 V80.4 H45.8 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M45.8 83.8 H59 V87.3 H45.8 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M61.8 70 H75 V73.5 H61.8 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M61.8 76.9 H75 V80.4 H61.8 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M61.8 83.8 H70 V87.3 H61.8 Z"/>
   </g>
 </svg>

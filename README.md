@@ -90,3 +90,11 @@ Pushing to `main` deploys the preview through `.github/workflows/deploy.yml`.
 The build emits static entry points for direct product and dialog links. The unified site's
 workflow builds the commit pinned in [architech-design](https://github.com/architech97/architech-design)
 with `BASE=/automation/` and publishes both divisions in one GitHub Pages deployment.
+
+## Update the ArchiTECH Platform section
+
+The apps, programs, versions, descriptions and logos come from the Platform itself:
+
+1. Put a clip of each new program in `public/media/suite/clips/<key>.mp4` (1280 x 800) with `<key>-poster.webp`. A program without one shows its logo.
+2. `python scripts/build-platform.py "<Platform folder>"`
+3. `node scripts/export-site-meta.mjs`, then build.

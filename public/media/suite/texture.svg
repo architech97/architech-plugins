@@ -3,8 +3,20 @@
   <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
   <path id="chamfer" fill="#FF8663" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
   <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
-  <g id="symbol" transform="translate(0.0 0.0) scale(1.0000)">
-    <path fill="#FF8663" fill-rule="evenodd" d="M 52 52 H 196 V 82 H 154 V 116 H 120 V 150 H 86 V 184 H 52 Z"/>
-    <path fill="#F3F1EC" fill-rule="evenodd" d="M 204 114 V 204 H 114 V 172 H 146 V 142 H 174 V 114 Z"/>
+  <g id="symbol" transform="translate(15.6 18) scale(2.20)">
+    <path fill="#F1EFEA" d="M8 87.3 L51.06 12.70 A86.14 86.14 0 0 1 94.14 87.3 A140 140 0 0 0 64 28.17 L53.96 28.17 L24.03 80.01 L28.24 87.3 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M37 77.98 L46.32 77.98 L46.32 87.3 L37 87.3 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M55.64 77.98 L64.96 77.98 L64.96 87.3 L55.64 87.3 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M74.28 77.98 L83.6 77.98 L83.6 87.3 L74.28 87.3 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M34.67 68.66 L37 68.66 L37 77.98 L29.29 77.98 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M46.32 68.66 L55.64 68.66 L55.64 77.98 L46.32 77.98 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M64.96 68.66 L74.28 68.66 L74.28 77.98 L64.96 77.98 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M83.6 68.66 L84.53 68.66 L84.57 68.77 L85.48 71.09 L86.33 73.4 L87.14 75.72 L87.88 77.98 L83.6 77.98 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M40.05 59.34 L46.32 59.34 L46.32 68.66 L37 68.66 L37 64.63 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M55.64 59.34 L64.96 59.34 L64.96 68.66 L55.64 68.66 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M74.28 59.34 L80.38 59.34 L80.46 59.51 L81.56 61.82 L82.62 64.14 L83.6 66.4 L83.6 68.66 L74.28 68.66 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M46.32 50.02 L55.64 50.02 L55.64 59.34 L46.32 59.34 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M64.96 50.02 L74.28 50.02 L74.28 59.34 L64.96 59.34 Z"/>
+    <path fill="#FF8663" fill-rule="evenodd" d="M55.64 40.7 L64.96 40.7 L64.96 50.02 L55.64 50.02 Z"/>
   </g>
 </svg>

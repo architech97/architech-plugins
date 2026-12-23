@@ -1,0 +1,784 @@
+{
+  "updated": "2026-12-23",
+  "groups": [
+    {
+      "title": "BIM and coordination",
+      "pillar": "AEC",
+      "apps": [
+        {
+          "key": "bim",
+          "name": "BIM",
+          "use": "BIM, BIM Suite, BIM Validator and IFC Viewer",
+          "logo": "bim",
+          "programs": [
+            {
+              "key": "bim",
+              "name": "BIM",
+              "use": "Model buildings and get plans, sections and schedules",
+              "logo": "bim",
+              "version": "0.12.4"
+            },
+            {
+              "key": "bim-suite",
+              "name": "BIM Suite",
+              "use": "View and compare 3D models from other programs",
+              "logo": "bim-suite",
+              "version": "2026.49.1"
+            },
+            {
+              "key": "bim-validator",
+              "name": "BIM Validator",
+              "use": "Check an IFC model against the project requirements",
+              "logo": "bim-validator",
+              "version": "2026.45.5"
+            },
+            {
+              "key": "ifc-viewer",
+              "name": "IFC Viewer",
+              "use": "Take a quick look at an IFC model",
+              "logo": "ifc-viewer",
+              "version": "1.0.2"
+            }
+          ]
+        },
+        {
+          "key": "navis",
+          "name": "Navis",
+          "use": "Combine models, find clashes and follow the project",
+          "logo": "navis",
+          "programs": [
+            {
+              "key": "navis",
+              "name": "Navis",
+              "use": "Combine models, find clashes and follow the project",
+              "logo": "navis",
+              "version": "0.3.1135"
+            }
+          ]
+        },
+        {
+          "key": "pointcloud-studio",
+          "name": "Pointcloud Studio",
+          "use": "View and measure laser scans",
+          "logo": "pointcloud-studio",
+          "programs": [
+            {
+              "key": "pointcloud-studio",
+              "name": "Pointcloud Studio",
+              "use": "View and measure laser scans",
+              "logo": "pointcloud-studio",
+              "version": "2026.52.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CAD and civil infrastructure",
+      "pillar": "AEC",
+      "apps": [
+        {
+          "key": "cad",
+          "name": "CAD",
+          "use": "CAD and CAD Studio",
+          "logo": "cad",
+          "programs": [
+            {
+              "key": "cad",
+              "name": "CAD",
+              "use": "Draw and edit DWG and DXF drawings",
+              "logo": "cad",
+              "version": "0.21.9"
+            },
+            {
+              "key": "cad-studio",
+              "name": "CAD Studio",
+              "use": "Draw with maps, terrain, roads and civil tools",
+              "logo": "infra-studio",
+              "version": "2026.52"
+            }
+          ]
+        },
+        {
+          "key": "3dmap-studio",
+          "name": "3DMap Studio",
+          "use": "Make 3D-printable models of Dutch cities and landscapes",
+          "logo": "3dmap-studio",
+          "programs": [
+            {
+              "key": "3dmap-studio",
+              "name": "3DMap Studio",
+              "use": "Make 3D-printable models of Dutch cities and landscapes",
+              "logo": "3dmap-studio",
+              "version": "1.1.1"
+            }
+          ]
+        },
+        {
+          "key": "ifccad-explorer",
+          "name": "IFCCAD Explorer",
+          "use": "Explore IFCX files, the next version of IFC",
+          "logo": "ifccad-explorer",
+          "kind": "Web",
+          "programs": [
+            {
+              "key": "ifccad-explorer",
+              "name": "IFCCAD Explorer",
+              "use": "Explore IFCX files, the next version of IFC",
+              "logo": "ifccad-explorer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Structural and geotechnical",
+      "pillar": "AEC",
+      "apps": [
+        {
+          "key": "calcsheet-studio",
+          "name": "CalcSheet Studio",
+          "use": "Write structural calculation sheets",
+          "logo": "calcsheet-studio",
+          "programs": [
+            {
+              "key": "calcsheet-studio",
+              "name": "CalcSheet Studio",
+              "use": "Write structural calculation sheets",
+              "logo": "calcsheet-studio",
+              "version": "2026.51.0"
+            }
+          ]
+        },
+        {
+          "key": "geotech",
+          "name": "Geotech",
+          "use": "Geotech Studio and Pile Plan Studio",
+          "logo": "geotech-studio",
+          "programs": [
+            {
+              "key": "geotech-studio",
+              "name": "Geotech Studio",
+              "use": "Read soil tests and draw soil profiles",
+              "logo": "geotech-studio",
+              "version": "2026.48.2"
+            },
+            {
+              "key": "pile-plan-studio",
+              "name": "Pile Plan Studio",
+              "use": "Compare pile layouts and find the best one",
+              "logo": "pile-plan-studio",
+              "version": "2026.49.0"
+            }
+          ]
+        },
+        {
+          "key": "components",
+          "name": "Components",
+          "use": "Frame Studio, Stair Studio and Precast Concrete Studio",
+          "logo": "frame-studio",
+          "programs": [
+            {
+              "key": "frame-studio",
+              "name": "Frame Studio",
+              "use": "Design window, door and facade frames",
+              "logo": "frame-studio",
+              "version": "2026.52.1"
+            },
+            {
+              "key": "stair-studio",
+              "name": "Stair Studio",
+              "use": "Design straight, winding and spiral stairs",
+              "logo": "stair-studio",
+              "version": "2026.51.1"
+            },
+            {
+              "key": "precast-concrete-studio",
+              "name": "Precast Concrete Studio",
+              "use": "Design precast concrete floors",
+              "logo": "precast-concrete-studio",
+              "version": "0.13.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cost, planning and field",
+      "pillar": "AEC",
+      "apps": [
+        {
+          "key": "calc-studio",
+          "name": "Calc Studio",
+          "use": "Estimate construction costs",
+          "logo": "calc-studio",
+          "programs": [
+            {
+              "key": "calc-studio",
+              "name": "Calc Studio",
+              "use": "Estimate construction costs",
+              "logo": "calc-studio",
+              "version": "2026.51.0"
+            }
+          ]
+        },
+        {
+          "key": "planner-studio",
+          "name": "Planner Studio",
+          "use": "Plan the construction schedule",
+          "logo": "planner-studio",
+          "programs": [
+            {
+              "key": "planner-studio",
+              "name": "Planner Studio",
+              "use": "Plan the construction schedule",
+              "logo": "planner-studio",
+              "version": "2026.52.0"
+            }
+          ]
+        },
+        {
+          "key": "field-studio",
+          "name": "Field Studio",
+          "use": "Record site visits and defects",
+          "logo": "field-studio",
+          "programs": [
+            {
+              "key": "field-studio",
+              "name": "Field Studio",
+              "use": "Record site visits and defects",
+              "logo": "field-studio",
+              "version": "0.4.12"
+            }
+          ]
+        },
+        {
+          "key": "y-app",
+          "name": "Y-App",
+          "use": "Run projects and your company online",
+          "logo": "y-app",
+          "kind": "Web",
+          "programs": [
+            {
+              "key": "y-app",
+              "name": "Y-App",
+              "use": "Run projects and your company online",
+              "logo": "y-app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Building physics and energy",
+      "pillar": "AEC",
+      "apps": [
+        {
+          "key": "energy",
+          "name": "Energy",
+          "use": "Energy Studio and Heatloss Studio",
+          "logo": "energy-studio",
+          "programs": [
+            {
+              "key": "energy-studio",
+              "name": "Energy Studio",
+              "use": "Calculate the energy performance (NTA 8800)",
+              "logo": "energy-studio",
+              "version": "2026.45.0"
+            },
+            {
+              "key": "heatloss-studio",
+              "name": "Heatloss Studio",
+              "use": "Calculate heat loss, room by room (NEN 12831)",
+              "logo": "heatloss-studio",
+              "version": "0.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3D modelling and surfaces",
+      "pillar": "3D",
+      "apps": [
+        {
+          "key": "sculta",
+          "name": "Sculta",
+          "use": "Make exact solid parts from a short description",
+          "logo": "sculta",
+          "programs": [
+            {
+              "key": "sculta",
+              "name": "Sculta",
+              "use": "Make exact solid parts from a short description",
+              "logo": "sculta",
+              "version": "0.4.7"
+            }
+          ]
+        },
+        {
+          "key": "sketch",
+          "name": "Sketch",
+          "use": "Sketch quick 3D ideas",
+          "logo": "sketch",
+          "programs": [
+            {
+              "key": "sketch",
+              "name": "Sketch",
+              "use": "Sketch quick 3D ideas",
+              "logo": "sketch",
+              "version": "1.5.2"
+            }
+          ]
+        },
+        {
+          "key": "surface",
+          "name": "Surface",
+          "use": "Model smooth curves and free-form surfaces",
+          "logo": "surface",
+          "programs": [
+            {
+              "key": "surface",
+              "name": "Surface",
+              "use": "Model smooth curves and free-form surfaces",
+              "logo": "surface",
+              "version": "0.14.1"
+            }
+          ]
+        },
+        {
+          "key": "scene",
+          "name": "Scene",
+          "use": "Build 3D scenes and render pictures",
+          "logo": "scene",
+          "programs": [
+            {
+              "key": "scene",
+              "name": "Scene",
+              "use": "Build 3D scenes and render pictures",
+              "logo": "scene",
+              "version": "0.3.4"
+            }
+          ]
+        },
+        {
+          "key": "materials",
+          "name": "Materials",
+          "use": "Material and Texture",
+          "logo": "material",
+          "programs": [
+            {
+              "key": "material",
+              "name": "Material",
+              "use": "Make realistic materials",
+              "logo": "material",
+              "version": "0.4.7"
+            },
+            {
+              "key": "texture",
+              "name": "Texture",
+              "use": "Paint colours and wear onto 3D models",
+              "logo": "texture",
+              "version": "0.7.2"
+            }
+          ]
+        },
+        {
+          "key": "i3d",
+          "name": "I3D",
+          "use": "Turn photos into 3D models",
+          "logo": "i3d",
+          "programs": [
+            {
+              "key": "i3d",
+              "name": "I3D",
+              "use": "Turn photos into 3D models",
+              "logo": "i3d",
+              "version": "0.6.39"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PDF, documents and office",
+      "pillar": "Docs",
+      "apps": [
+        {
+          "key": "pdf",
+          "name": "PDF",
+          "use": "PDF and Revisions & Fonts",
+          "logo": "pdf",
+          "programs": [
+            {
+              "key": "pdf",
+              "name": "PDF",
+              "use": "Read, mark up, measure and compare PDFs",
+              "logo": "pdf",
+              "version": "0.24.1"
+            },
+            {
+              "key": "revisions-and-fonts",
+              "name": "Revisions & Fonts",
+              "use": "See what changed between two drawing sets",
+              "logo": "revisions-and-fonts",
+              "version": "0.20.7"
+            }
+          ]
+        },
+        {
+          "key": "office",
+          "name": "Office",
+          "use": "Word, Grid, Deck and Office Studio",
+          "logo": "office-studio",
+          "programs": [
+            {
+              "key": "word",
+              "name": "Word",
+              "use": "Write letters, reports and specifications",
+              "logo": "word",
+              "version": "0.20.3"
+            },
+            {
+              "key": "grid",
+              "name": "Grid",
+              "use": "Make tables, lists and calculations",
+              "logo": "grid",
+              "version": "0.20.2"
+            },
+            {
+              "key": "deck",
+              "name": "Deck",
+              "use": "Make presentations for clients",
+              "logo": "deck",
+              "version": "0.20.2"
+            },
+            {
+              "key": "office-studio",
+              "name": "Office Studio",
+              "use": "Documents, sheets, slides, notes and mail in one window",
+              "logo": "office-studio",
+              "version": "2026.51.2"
+            }
+          ]
+        },
+        {
+          "key": "books-studio",
+          "name": "Books Studio",
+          "use": "Read historic books about building",
+          "logo": "books-studio",
+          "kind": "Web",
+          "programs": [
+            {
+              "key": "books-studio",
+              "name": "Books Studio",
+              "use": "Read historic books about building",
+              "logo": "books-studio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Design, photo, video and sound",
+      "pillar": "Creative",
+      "apps": [
+        {
+          "key": "photo",
+          "name": "Photo",
+          "use": "Photo, Light and Paint Studio",
+          "logo": "photo",
+          "programs": [
+            {
+              "key": "photo",
+              "name": "Photo",
+              "use": "Edit photos and renderings",
+              "logo": "photo",
+              "version": "0.24.4"
+            },
+            {
+              "key": "light",
+              "name": "Light",
+              "use": "Sort photos and develop RAW files",
+              "logo": "light",
+              "version": "0.22.3"
+            },
+            {
+              "key": "paint-studio",
+              "name": "Paint Studio",
+              "use": "Sketch on pictures and add notes",
+              "logo": "paint-studio",
+              "version": "2026.52.0"
+            }
+          ]
+        },
+        {
+          "key": "vector",
+          "name": "Vector",
+          "use": "Draw logos, diagrams and illustrations",
+          "logo": "vector",
+          "programs": [
+            {
+              "key": "vector",
+              "name": "Vector",
+              "use": "Draw logos, diagrams and illustrations",
+              "logo": "vector",
+              "version": "0.25.4"
+            }
+          ]
+        },
+        {
+          "key": "design",
+          "name": "Design",
+          "use": "Lay out pages for print and screen",
+          "logo": "design",
+          "programs": [
+            {
+              "key": "design",
+              "name": "Design",
+              "use": "Lay out pages for print and screen",
+              "logo": "design",
+              "version": "0.22.2"
+            }
+          ]
+        },
+        {
+          "key": "canvas",
+          "name": "Canvas",
+          "use": "Canvas and Interface",
+          "logo": "canvas",
+          "programs": [
+            {
+              "key": "canvas",
+              "name": "Canvas",
+              "use": "Design websites and apps with AI",
+              "logo": "canvas",
+              "version": "0.27.4"
+            },
+            {
+              "key": "interface",
+              "name": "Interface",
+              "use": "Draw screens and click-through prototypes",
+              "logo": "interface",
+              "version": "0.20.2"
+            }
+          ]
+        },
+        {
+          "key": "film",
+          "name": "Film",
+          "use": "Film, Effects and Animate",
+          "logo": "film",
+          "programs": [
+            {
+              "key": "film",
+              "name": "Film",
+              "use": "Edit videos",
+              "logo": "film",
+              "version": "0.21.2"
+            },
+            {
+              "key": "effects",
+              "name": "Effects",
+              "use": "Add visual effects and motion graphics",
+              "logo": "effects",
+              "version": "0.26.2"
+            },
+            {
+              "key": "animate",
+              "name": "Animate",
+              "use": "Draw and animate in 2D",
+              "logo": "animate",
+              "version": "0.3.4"
+            }
+          ]
+        },
+        {
+          "key": "sound",
+          "name": "Sound",
+          "use": "Record, edit and mix sound",
+          "logo": "sound",
+          "programs": [
+            {
+              "key": "sound",
+              "name": "Sound",
+              "use": "Record, edit and mix sound",
+              "logo": "sound",
+              "version": "0.21.2"
+            }
+          ]
+        },
+        {
+          "key": "studio",
+          "name": "Studio",
+          "use": "Make pictures and videos with AI",
+          "logo": "studio",
+          "programs": [
+            {
+              "key": "studio",
+              "name": "Studio",
+              "use": "Make pictures and videos with AI",
+              "logo": "studio",
+              "version": "0.42.8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Finance and accounting",
+      "pillar": "Finance",
+      "apps": [
+        {
+          "key": "finance",
+          "name": "Finance",
+          "use": "Accounts and Invoice",
+          "logo": "accounts",
+          "programs": [
+            {
+              "key": "accounts",
+              "name": "Accounts",
+              "use": "Keep project accounts and match bank entries",
+              "logo": "accounts",
+              "version": "0.1.2"
+            },
+            {
+              "key": "invoice",
+              "name": "Invoice",
+              "use": "Correct and recalculate PDF tax invoices",
+              "logo": "invoice",
+              "version": "0.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "AI, cloud and system",
+      "pillar": "AI & System",
+      "apps": [
+        {
+          "key": "architron",
+          "name": "ArchiTRON",
+          "use": "ArchiTRON, Assistant and Speech Studio",
+          "logo": "architron",
+          "programs": [
+            {
+              "key": "architron",
+              "name": "ArchiTRON",
+              "use": "Talk to your AI assistant",
+              "logo": "architron",
+              "version": "0.11.3"
+            },
+            {
+              "key": "assistant",
+              "name": "Assistant",
+              "use": "Work in Revit with AI",
+              "logo": "assistant",
+              "version": "1.0.5"
+            },
+            {
+              "key": "speech-studio",
+              "name": "Speech Studio",
+              "use": "Turn speech and recordings into text",
+              "logo": "speech-studio",
+              "version": "0.12.3"
+            }
+          ]
+        },
+        {
+          "key": "workspace-composer",
+          "name": "Workspace Composer",
+          "use": "Put together workspaces for AI tools",
+          "logo": "workspace-composer",
+          "programs": [
+            {
+              "key": "workspace-composer",
+              "name": "Workspace Composer",
+              "use": "Put together workspaces for AI tools",
+              "logo": "workspace-composer",
+              "version": "3.0.5"
+            }
+          ]
+        },
+        {
+          "key": "supercloud",
+          "name": "SuperCloud",
+          "use": "Sync and share project files",
+          "logo": "supercloud",
+          "programs": [
+            {
+              "key": "supercloud",
+              "name": "SuperCloud",
+              "use": "Sync and share project files",
+              "logo": "supercloud",
+              "version": "2026.48.2",
+              "noPicture": true
+            }
+          ]
+        },
+        {
+          "key": "suite-hub",
+          "name": "Suite Hub",
+          "use": "Overview of the Open AEC programs and their versions",
+          "logo": "aec-hub",
+          "programs": [
+            {
+              "key": "aec-hub",
+              "name": "AEC Hub",
+              "use": "Look up and update the Open AEC programs",
+              "logo": "aec-hub",
+              "version": "2026.51.1"
+            }
+          ]
+        },
+        {
+          "key": "explorer",
+          "name": "Explorer",
+          "use": "Explorer and Inspector",
+          "logo": "explorer",
+          "programs": [
+            {
+              "key": "explorer",
+              "name": "Explorer",
+              "use": "Manage your files with tabs and split view",
+              "logo": "explorer",
+              "version": "0.14.1"
+            },
+            {
+              "key": "inspector",
+              "name": "Inspector",
+              "use": "Look inside other software",
+              "logo": "inspector",
+              "version": "0.7.0"
+            }
+          ]
+        },
+        {
+          "key": "monitor",
+          "name": "Monitor",
+          "use": "Monitor and Governor",
+          "logo": "monitor",
+          "programs": [
+            {
+              "key": "monitor",
+              "name": "Monitor",
+              "use": "See what keeps your computer busy",
+              "logo": "monitor",
+              "version": "0.9.2",
+              "noPicture": true
+            },
+            {
+              "key": "governor",
+              "name": "Governor",
+              "use": "Set limits for programs that use too much",
+              "logo": "governor",
+              "version": "0.43.0",
+              "noPicture": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

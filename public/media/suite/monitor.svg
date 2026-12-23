@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Monitor app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#818CF8" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(15.6 18) scale(2.20)">
+    <path fill="#F1EFEA" d="M8 87.3 L51.06 12.70 A86.14 86.14 0 0 1 94.14 87.3 A140 140 0 0 0 64 28.17 L53.96 28.17 L24.03 80.01 L28.24 87.3 Z"/>
+    <path fill="#818CF8" fill-rule="evenodd" d="M74.69 67.31 A20 20 0 0 0 40.3 81.2 L47.5 81.2 A12.8 12.8 0 0 1 69.51 72.31 Z"/>
+    <path fill="#818CF8" fill-rule="evenodd" d="M80.3 81.2 A20 20 0 0 0 77.26 70.6 L71.16 74.42 A12.8 12.8 0 0 1 73.1 81.2 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M54.5 81.2 A5.8 5.8 0 1 0 66.1 81.2 A5.8 5.8 0 1 0 54.5 81.2 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M58.45 78.84 L77.16 68.02 L62.15 83.56 Z"/>
+  </g>
+</svg>

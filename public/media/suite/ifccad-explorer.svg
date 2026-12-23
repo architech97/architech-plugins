@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH IFCCAD Explorer app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#4CC9E8" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(15.6 18) scale(2.20)">
+    <path fill="#F1EFEA" d="M8 87.3 L51.06 12.70 A86.14 86.14 0 0 1 94.14 87.3 A140 140 0 0 0 64 28.17 L53.96 28.17 L24.03 80.01 L28.24 87.3 Z"/>
+    <path fill="#4CC9E8" fill-rule="evenodd" d="M49.97 48.65 L37.52 68 L49.97 87.35 L56.03 83.45 L46.08 68 L56.03 52.55 Z"/>
+    <path fill="#4CC9E8" fill-rule="evenodd" d="M64.57 52.55 L74.52 68 L64.57 83.45 L70.63 87.35 L83.08 68 L70.63 48.65 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M60.3 60.8 L67.5 68 L60.3 75.2 L53.1 68 Z"/>
+  </g>
+</svg>

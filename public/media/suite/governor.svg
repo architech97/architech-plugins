@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ArchiTECH Governor app icon</title>
+  <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
+  <path id="chamfer" fill="#818CF8" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
+  <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
+  <g id="symbol" transform="translate(15.6 18) scale(2.20)">
+    <path fill="#F1EFEA" d="M8 87.3 L51.06 12.70 A86.14 86.14 0 0 1 94.14 87.3 A140 140 0 0 0 64 28.17 L53.96 28.17 L24.03 80.01 L28.24 87.3 Z"/>
+    <path fill="#818CF8" fill-rule="evenodd" d="M46.1 53.1 H50.9 A2.3 2.3 0 0 1 50.9 57.7 H46.1 A2.3 2.3 0 0 1 46.1 53.1 Z"/>
+    <path fill="#818CF8" fill-rule="evenodd" d="M70.3 53.1 H74.1 A2.3 2.3 0 0 1 74.1 57.7 H70.3 A2.3 2.3 0 0 1 70.3 53.1 Z"/>
+    <path fill="#818CF8" fill-rule="evenodd" d="M40.9 66.3 H43.7 A2.3 2.3 0 0 1 43.7 70.9 H40.9 A2.3 2.3 0 0 1 40.9 66.3 Z"/>
+    <path fill="#818CF8" fill-rule="evenodd" d="M63.1 66.3 H79.1 A2.3 2.3 0 0 1 79.1 70.9 H63.1 A2.3 2.3 0 0 1 63.1 66.3 Z"/>
+    <path fill="#818CF8" fill-rule="evenodd" d="M39.1 79.5 H57.9 A2.3 2.3 0 0 1 57.9 84.1 H39.1 A2.3 2.3 0 0 1 39.1 79.5 Z"/>
+    <path fill="#818CF8" fill-rule="evenodd" d="M77.3 79.5 H82.3 A2.3 2.3 0 0 1 82.3 84.1 H77.3 A2.3 2.3 0 0 1 77.3 79.5 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M55.1 55.4 A5.5 5.5 0 1 0 66.1 55.4 A5.5 5.5 0 1 0 55.1 55.4 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M47.9 68.6 A5.5 5.5 0 1 0 58.9 68.6 A5.5 5.5 0 1 0 47.9 68.6 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M62.1 81.8 A5.5 5.5 0 1 0 73.1 81.8 A5.5 5.5 0 1 0 62.1 81.8 Z"/>
+  </g>
+</svg>

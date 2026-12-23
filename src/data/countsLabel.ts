@@ -26,14 +26,14 @@ export function browseAllLabel(products: number) {
  * one AI MCP connector each for Revit, Rhino, SketchUp, AutoCAD and Blender.
  */
 export function heroLead(counts: CatalogueCounts) {
-  const platformApps = counts.platformApps ?? 55
+  const platformApps = counts.platformApps ?? 37
   const disciplines = counts.platformDisciplines ?? 6
-  return `ArchiTECH Platform (${platformApps} unified apps across ${disciplines} disciplines), plus ${counts.revitTools} Revit add-ins for sheets, parameters and model checks, and AI connectors for ${counts.connectors} design apps.`
+  return `ArchiTECH Platform (${platformApps} apps in ${disciplines} disciplines), plus ${counts.revitTools} Revit add-ins for sheets, parameters and model checks, and AI connectors for ${counts.connectors} design apps.`
 }
 
 /** Platform apps and Revit windows are on the site. Connector pictures that are not yet captured stay named. */
 export function windowsLine(note: string) {
-  const shown = 'Platform apps are shown through live captures and recordings; each Revit add-in through its real windows.'
+  const shown = 'Platform apps and Revit add-ins are shown through their real windows.'
   return note ? `${shown} ${note}` : shown
 }
 
@@ -56,8 +56,8 @@ export const COUNT_DEFINITIONS = {
   utilities: 'Ribbon utilities that are not add-ins. Currently the Point Cloud On/Off toggle.',
   desktopApps: 'Revit-companion desktop applications in the tool catalogue: ArchiTECH I3D and ArchiTECH Assistant.',
   connectors: 'MCP connectors for Revit, Rhino, SketchUp, AutoCAD and Blender.',
-  platformApps: 'Unified desktop and web applications in ArchiTECH Platform across all six disciplines.',
-  platformDesktopApps: 'Windows desktop applications inside ArchiTECH Platform.',
+  platformApps: 'Apps in ArchiTECH Platform across all six disciplines. An app can hold several programs.',
+  platformDesktopApps: 'Apps in ArchiTECH Platform that run on Windows.',
   platformWebApps: 'Web tools linked inside ArchiTECH Platform.',
   platformDisciplines: 'Separated discipline pillars inside ArchiTECH Platform (AEC, 3D, Docs, Creative, Finance, AI & System).',
   productsWithDialogs: 'Products with at least one real dialog picture on the site.',

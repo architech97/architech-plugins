@@ -10,14 +10,19 @@ import { ConnectorFlow } from '../components/blueprint/ConnectorFlow'
 import { InteractivePlatformPanel } from '../components/InteractivePlatformPanel'
 import {
   PLATFORM_HUB_PREVIEW,
+  programLine,
   SUITE,
   SUITE_COUNT,
   SUITE_DESKTOP_COUNT,
   SUITE_PILLARS,
+  SUITE_PROGRAM_COUNT,
+  SUITE_UPDATED,
   SUITE_WEB_COUNT,
   type SuiteApp,
   type SuitePillar,
+  type SuiteProgram,
 } from '../data/suite'
+import { SuiteBlank } from '../components/SuiteBlank'
 import { CONTACT } from '../data/contact'
 
 /**
@@ -191,8 +196,8 @@ export function I3dShowcase() {
 
 function SuiteEntry({ app }: { app: SuiteApp }) {
   return <>
-    <img src={asset('media/suite/' + app.key + '.svg')} width="48" height="48" alt="" loading="lazy" />
-    <span><b>{app.name}{app.kind === 'Web' && <i className="suite-kind">Web</i>}</b>{app.use}</span>
+    <img src={asset('media/suite/' + app.logo + '.svg')} width="48" height="48" alt="" loading="lazy" />
+    <span><b>{app.name}{app.kind === 'Web' && <i className="suite-kind">Web</i>}</b>{app.programs.length > 1 ? `${app.programs.length} programs in one app` : app.use}</span>
   </>
 }
 
@@ -213,8 +218,8 @@ function SuiteStagePanel({
   onCurrentChange: (key: string) => void
   onOpenInteractiveLauncher: () => void
 }) {
-  const activeTour = useMemo<SuiteApp[]>(
-    () => [PLATFORM_HUB_PREVIEW, ...group.apps],
+  const activeTour = useMemo<SuiteProgram[]>(
+    () => [PLATFORM_HUB_PREVIEW, ...group.apps.flatMap((app) => app.programs)],
     [group],
   )
   const initialIndex = useMemo(() => {
@@ -236,8 +241,8 @@ function SuiteStagePanel({
     onCurrentChange(current.key)
   }, [current.key, onCurrentChange])
 
-  const choose = (app: SuiteApp) => {
-    const idx = activeTour.findIndex((item) => item.key === app.key)
+  const choose = (program: SuiteProgram) => {
+    const idx = activeTour.findIndex((item) => item.key === program.key)
     if (idx >= 0) tour.go(idx, true)
     const box = viewer.current?.getBoundingClientRect()
     if (box && (box.top < 0 || box.bottom > innerHeight)) {
@@ -249,8 +254,8 @@ function SuiteStagePanel({
   }
 
   const captionHint = tour.running
-    ? 'Live slideshow stepping through every app in this category; click any app to stay on it.'
-    : 'Choose any app on the left or step through the slideshow.'
+    ? 'The slideshow steps through this category; choose a program to stay on it.'
+    : 'Choose a program from the list, or step through the slideshow.'
 
   return (
     <div className="suite-stage">
@@ -262,35 +267,57 @@ function SuiteStagePanel({
               <li key={app.key}>
                 <button
                   type="button"
-                  aria-pressed={current.key === app.key}
+                  aria-pressed={app.programs.some((program) => program.key === current.key)}
                   aria-controls="suite-teaser"
-                  onClick={() => choose(app)}
+                  onClick={() => choose(app.programs[0])}
                 >
                   <SuiteEntry app={app} />
                 </button>
+                {app.programs.length > 1 && (
+                  <div className="suite-parts" role="group" aria-label={`Programs in ${app.name}`}>
+                    {app.programs.map((program) => (
+                      <button
+                        type="button"
+                        key={program.key}
+                        aria-pressed={current.key === program.key}
+                        aria-controls="suite-teaser"
+                        onClick={() => choose(program)}
+                      >
+                        {program.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </li>
             ))}
           </ul>
         </section>
       </div>
       <div className="suite-viewer" id="suite-teaser" ref={(el) => { viewer.current = el; tour.ref.current = el }} {...tour.hover}>
-        <DemoClip
-          key={current.key}
-          name={current.key}
-          dir="media/suite/clips/"
-          size={[1280, 800]}
-          label={
-            current.key === PLATFORM_HUB_PREVIEW.key
-              ? 'Combined live showreel of all 55 ArchiTECH Platform applications'
-              : 'Live animated demo: ArchiTECH ' + current.name + ', ' + current.use.toLowerCase()
-          }
-          caption={<><b>{current.name}</b> {current.use}. {captionHint}</>}
-        />
+        {current.noPicture ? (
+          <figure className="demo-clip">
+            <SuiteBlank program={current} />
+            <figcaption><b>{current.name}</b> {programLine(current)} {captionHint}</figcaption>
+          </figure>
+        ) : (
+          <DemoClip
+            key={current.key}
+            name={current.key}
+            dir="media/suite/clips/"
+            size={[1280, 800]}
+            label={
+              current.key === PLATFORM_HUB_PREVIEW.key
+                ? 'The ArchiTECH Platform launcher, then one window after another from its apps'
+                : `Pictures of ArchiTECH ${current.name}. ${programLine(current)}`
+            }
+            caption={<><b>{current.name}</b> {programLine(current)} {captionHint}</>}
+          />
+        )}
         <StepTicks count={activeTour.length} index={tour.index} running={tour.running} hold={tour.hold} />
         <div className="suite-viewer-bar" role="group" aria-label="Slideshow controls">
-          <button type="button" onClick={() => tour.go(tour.index - 1, true)} aria-label="Previous demo">‹ Prev</button>
+          <button type="button" onClick={() => tour.go(tour.index - 1, true)} aria-label="Previous program">‹ Prev</button>
           <span className="suite-pos">{tour.index + 1} / {activeTour.length}</span>
-          <button type="button" onClick={() => tour.go(tour.index + 1, true)} aria-label="Next demo">Next ›</button>
+          <button type="button" onClick={() => tour.go(tour.index + 1, true)} aria-label="Next program">Next ›</button>
           <button
             type="button"
             aria-pressed={tour.running}
@@ -303,14 +330,14 @@ function SuiteStagePanel({
             aria-pressed={current.key === PLATFORM_HUB_PREVIEW.key}
             onClick={() => tour.go(0, true)}
           >
-            All-55 Showreel
+            Tour of the apps
           </button>
           <button
             type="button"
             className="suite-open-hub"
             onClick={onOpenInteractiveLauncher}
           >
-            Open interactive launcher
+            Try the launcher
           </button>
         </div>
       </div>
@@ -343,7 +370,7 @@ export function SoftwareShowcase() {
     if (next === 'All') return
     const firstGroup = groupsForPillar(next)[0]
     setCategory(firstGroup.title)
-    const firstApp = firstGroup.apps[0]?.key ?? null
+    const firstApp = firstGroup.apps[0]?.programs[0].key ?? null
     setStagePick((s) => ({
       key: next === 'AEC' ? null : firstApp,
       manual: false,
@@ -354,7 +381,7 @@ export function SoftwareShowcase() {
   const selectCategory = (title: string) => {
     setCategory(title)
     const group = pillarGroups.find((g) => g.title === title)
-    const firstApp = group?.apps[0]?.key ?? null
+    const firstApp = group?.apps[0]?.programs[0].key ?? null
     setStagePick((s) => ({ key: firstApp, manual: false, seq: s.seq + 1 }))
   }
 
@@ -373,8 +400,8 @@ export function SoftwareShowcase() {
     <section className="showcase software" id="software" data-continuity-bg="paper-2" aria-labelledby="software-title">
       <div className="wrap-wide">
         <SheetHead id="software" title="ArchiTECH Platform">
-          <p>{SUITE_COUNT} applications — {SUITE_DESKTOP_COUNT} Windows desktop apps and {SUITE_WEB_COUNT} web tools — unified under one native Rust launcher across BIM, CAD, structural engineering, 3D modelling, documents, creative media, finance and AI.</p>
-          <p className="showcase-note">Built on open-source projects, each credited inside its app. Click any app for its live animated demo, or select All {SUITE_COUNT} to use the interactive launcher.</p>
+          <p>{SUITE_COUNT} apps with {SUITE_PROGRAM_COUNT} programs inside, opened from one launcher: {SUITE_DESKTOP_COUNT} for Windows and {SUITE_WEB_COUNT} on the web. They cover BIM, CAD, structural engineering, 3D modelling, documents, creative media, finance and AI. Programs that belong together share one app.</p>
+          <p className="showcase-note">Built on open-source projects, each credited inside its app. Choose a program to see its window, or select All {SUITE_COUNT} to try the launcher. Apps and versions as of {SUITE_UPDATED}.</p>
           <div className="showcase-actions"><a className="btn btn-primary" href={mail}>Write about the platform</a></div>
         </SheetHead>
 
@@ -397,7 +424,7 @@ export function SoftwareShowcase() {
             aria-controls="suite-teaser"
             onClick={showPlatformReel}
           >
-            All-{SUITE_COUNT} showreel
+            Tour of the apps
           </button>
         </div>
 

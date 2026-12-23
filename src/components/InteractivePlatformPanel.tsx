@@ -1,18 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { asset } from './Brand'
+import { SuiteBlank } from './SuiteBlank'
 import {
   PLATFORM_HUB_PREVIEW,
+  programLine,
   SUITE,
   SUITE_APPS,
   SUITE_COUNT,
   SUITE_DESKTOP_COUNT,
   SUITE_PILLARS,
+  SUITE_PROGRAM_COUNT,
+  SUITE_PROGRAMS,
+  SUITE_UPDATED,
   SUITE_WEB_COUNT,
   type SuiteApp,
   type SuitePillar,
+  type SuiteProgram,
 } from '../data/suite'
 
-const DUAL_ENGINE_KEYS = new Set(['bim', 'cad', 'pdf'])
 const QUICK_KEYS = ['bim', 'cad', 'canvas', 'sculta', 'pdf'] as const
 
 const PILLAR_ACCENT: Record<SuitePillar, string> = {
@@ -75,18 +80,18 @@ export function InteractivePlatformPanel({
   const [autoSlide, setAutoSlide] = useState(false)
 
   const ownerMap = useMemo(() => {
-    const map = new Map<string, { title: string; pillar: SuitePillar; app: SuiteApp }>()
+    const map = new Map<string, { title: string; pillar: SuitePillar; app: SuiteApp; program: SuiteProgram }>()
     for (const g of SUITE) {
       for (const app of g.apps) {
-        map.set(app.key, { title: g.title, pillar: g.pillar, app })
+        for (const program of app.programs) map.set(program.key, { title: g.title, pillar: g.pillar, app, program })
       }
     }
     return map
   }, [])
 
   const quickApps = useMemo(
-    () => QUICK_KEYS.map((k) => ownerMap.get(k)?.app).filter((a): a is SuiteApp => Boolean(a)),
-    [ownerMap],
+    () => QUICK_KEYS.map((k) => SUITE_APPS.find((a) => a.key === k)).filter((a): a is SuiteApp => Boolean(a)),
+    [],
   )
 
   const filteredGroups = useMemo(() => {
@@ -99,6 +104,7 @@ export function InteractivePlatformPanel({
             (a) =>
               a.name.toLowerCase().includes(q) ||
               a.use.toLowerCase().includes(q) ||
+              a.programs.some((p) => p.name.toLowerCase().includes(q) || p.use.toLowerCase().includes(q)) ||
               g.title.toLowerCase().includes(q) ||
               g.pillar.toLowerCase().includes(q),
           )
@@ -113,7 +119,10 @@ export function InteractivePlatformPanel({
     [filteredGroups],
   )
 
-  const cycleList = filteredFlat.length ? filteredFlat : SUITE_APPS
+  const cycleList = useMemo(
+    () => (filteredFlat.length ? filteredFlat.flatMap((a) => a.programs) : SUITE_PROGRAMS),
+    [filteredFlat],
+  )
 
   useEffect(() => {
     if (!launchedKey) return
@@ -156,7 +165,7 @@ export function InteractivePlatformPanel({
     ? ownerMap.get(launchedKey)
     : null
   const isShowreel = launchedKey === PLATFORM_HUB_PREVIEW.key
-  const activeIdx = launchedInfo ? cycleList.findIndex((a) => a.key === launchedInfo.app.key) : -1
+  const activeIdx = launchedInfo ? cycleList.findIndex((a) => a.key === launchedInfo.program.key) : -1
 
   return (
     <div className="pl-shell" aria-label="Interactive ArchiTECH Platform launcher">
@@ -165,7 +174,7 @@ export function InteractivePlatformPanel({
           <img src={asset('media/suite/platform.svg')} width="28" height="28" alt="" />
           <div>
             <strong>ArchiTECH <span>Platform</span></strong>
-            <small>{SUITE_COUNT} tools · {SUITE_DESKTOP_COUNT} Desktop · {SUITE_WEB_COUNT} Web · Interactive Launcher</small>
+            <small>{SUITE_COUNT} apps · {SUITE_PROGRAM_COUNT} programs · {SUITE_DESKTOP_COUNT} for Windows · {SUITE_WEB_COUNT} on the web</small>
           </div>
         </div>
         <div className="pl-titlebar-actions">
@@ -183,7 +192,7 @@ export function InteractivePlatformPanel({
               className="pl-btn-reel"
               onClick={() => { setLaunchedKey(PLATFORM_HUB_PREVIEW.key); setAutoSlide(false) }}
             >
-              Play all-{SUITE_COUNT} showreel
+              Tour of the apps
             </button>
           )}
         </div>
@@ -194,34 +203,34 @@ export function InteractivePlatformPanel({
           <div className="pl-runner-bar">
             <div className="pl-runner-id">
               <img
-                src={asset(`media/suite/${isShowreel ? 'platform' : launchedInfo!.app.key}.svg`)}
+                src={asset(`media/suite/${isShowreel ? 'platform' : launchedInfo!.program.logo}.svg`)}
                 width="26"
                 height="26"
                 alt=""
               />
               <div>
-                <strong>{isShowreel ? 'ArchiTECH Platform — All 55 Apps Showreel' : `ArchiTECH ${launchedInfo!.app.name}`}</strong>
-                <span>{isShowreel ? 'Combined live demo across all 6 disciplines' : `${launchedInfo!.pillar} · ${launchedInfo!.title}`}</span>
+                <strong>{isShowreel ? 'ArchiTECH Platform' : `ArchiTECH ${launchedInfo!.program.name}`}</strong>
+                <span>{isShowreel ? 'The launcher, then one window after another' : `${launchedInfo!.pillar} · ${launchedInfo!.title}`}</span>
               </div>
             </div>
             <div className="pl-runner-controls">
               {!isShowreel && (
                 <>
-                  <button type="button" onClick={() => stepApp(-1)} aria-label="Previous application">‹ Prev</button>
+                  <button type="button" onClick={() => stepApp(-1)} aria-label="Previous program">‹ Prev</button>
                   <span className="pl-runner-pos">{activeIdx >= 0 ? `${activeIdx + 1} / ${cycleList.length}` : ''}</span>
-                  <button type="button" onClick={() => stepApp(1)} aria-label="Next application">Next ›</button>
+                  <button type="button" onClick={() => stepApp(1)} aria-label="Next program">Next ›</button>
                   <button
                     type="button"
                     aria-pressed={autoSlide}
                     onClick={() => setAutoSlide((v) => !v)}
                   >
-                    {autoSlide ? 'Pause slideshow' : 'Auto slideshow'}
+                    {autoSlide ? 'Pause slideshow' : 'Play slideshow'}
                   </button>
                   <button
                     type="button"
                     onClick={() => { setLaunchedKey(PLATFORM_HUB_PREVIEW.key); setAutoSlide(false) }}
                   >
-                    All-55 Showreel
+                    Tour of the apps
                   </button>
                 </>
               )}
@@ -236,27 +245,31 @@ export function InteractivePlatformPanel({
                     }
                   }}
                 >
-                  Start app-by-app slideshow
+                  Play slideshow
                 </button>
               )}
             </div>
           </div>
 
           <div className="pl-runner-stage">
-            <LiveClip
-              clipKey={isShowreel ? 'platform' : launchedInfo!.app.key}
-              label={
-                isShowreel
-                  ? 'Combined live showreel of all 55 ArchiTECH Platform applications'
-                  : `Live short demo of ArchiTECH ${launchedInfo!.app.name}: ${launchedInfo!.app.use}`
-              }
-            />
+            {!isShowreel && launchedInfo!.program.noPicture ? (
+              <SuiteBlank program={launchedInfo!.program} />
+            ) : (
+              <LiveClip
+                clipKey={isShowreel ? 'platform' : launchedInfo!.program.key}
+                label={
+                  isShowreel
+                    ? 'The ArchiTECH Platform launcher, then one window after another from its apps'
+                    : `Pictures of ArchiTECH ${launchedInfo!.program.name}. ${programLine(launchedInfo!.program)}`
+                }
+              />
+            )}
           </div>
 
           <div className="pl-runner-foot">
             <p>
-              <b>{isShowreel ? 'ArchiTECH Platform' : `ArchiTECH ${launchedInfo!.app.name}`}</b>{' '}
-              {isShowreel ? PLATFORM_HUB_PREVIEW.use : launchedInfo!.app.use}.
+              <b>{isShowreel ? 'ArchiTECH Platform' : `ArchiTECH ${launchedInfo!.program.name}`}</b>{' '}
+              {programLine(isShowreel ? PLATFORM_HUB_PREVIEW : launchedInfo!.program)}
             </p>
             <button
               type="button"
@@ -295,8 +308,8 @@ export function InteractivePlatformPanel({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={`Search ${SUITE_COUNT} tools…`}
-                aria-label="Search ArchiTECH Platform applications"
+                placeholder={`Search ${SUITE_PROGRAM_COUNT} programs…`}
+                aria-label="Search ArchiTECH Platform programs"
               />
               {query && (
                 <button type="button" onClick={() => setQuery('')} aria-label="Clear launcher search">×</button>
@@ -313,7 +326,7 @@ export function InteractivePlatformPanel({
                 onClick={() => { setActivePillar('All'); setActiveCategory('All Applications') }}
               >
                 <span className="pl-dot" style={{ background: '#6E94F2' }} aria-hidden="true" />
-                <span>All Applications</span>
+                <span>All apps</span>
                 <i>{SUITE_COUNT}</i>
               </button>
               {SUITE.map((g) => (
@@ -333,15 +346,15 @@ export function InteractivePlatformPanel({
 
             <div className="pl-canvas">
               <div className="pl-quick">
-                <span className="pl-quick-label">QUICK LAUNCH</span>
+                <span className="pl-quick-label">Quick start</span>
                 <div className="pl-quick-chips">
                   {quickApps.map((app) => (
                     <button
                       type="button"
                       key={app.key}
-                      onClick={() => { setLaunchedKey(app.key); setAutoSlide(false) }}
+                      onClick={() => { setLaunchedKey(app.programs[0].key); setAutoSlide(false) }}
                     >
-                      <img src={asset(`media/suite/${app.key}.svg`)} width="18" height="18" alt="" />
+                      <img src={asset(`media/suite/${app.logo}.svg`)} width="18" height="18" alt="" />
                       {app.name}
                     </button>
                   ))}
@@ -356,15 +369,15 @@ export function InteractivePlatformPanel({
                       }
                     }}
                   >
-                    Live slideshow
+                    Play slideshow
                   </button>
                 </div>
-                <span className="pl-quick-count">{filteredFlat.length} of {SUITE_COUNT}</span>
+                <span className="pl-quick-count">{filteredFlat.length} of {SUITE_COUNT} apps</span>
               </div>
 
               {filteredGroups.length === 0 ? (
                 <div className="pl-empty">
-                  <p>No tools match “{query.trim()}”.</p>
+                  <p>No program matches “{query.trim()}”.</p>
                   <button type="button" onClick={() => { setQuery(''); setActivePillar('All'); setActiveCategory('All Applications') }}>
                     Reset search and filters
                   </button>
@@ -385,23 +398,29 @@ export function InteractivePlatformPanel({
                             style={{ '--pl-acc': PILLAR_ACCENT[g.pillar] } as React.CSSProperties}
                           >
                             <div className="pl-card-top">
-                              <img src={asset(`media/suite/${app.key}.svg`)} width="38" height="38" alt="" loading="lazy" />
+                              <img src={asset(`media/suite/${app.logo}.svg`)} width="38" height="38" alt="" loading="lazy" />
                               <div className="pl-card-meta">
                                 <strong>{app.name}</strong>
                                 <div className="pl-badges">
                                   <span className="pl-badge">{app.kind === 'Web' ? 'Web' : g.pillar}</span>
-                                  {DUAL_ENGINE_KEYS.has(app.key) && <span className="pl-badge is-dual">2 ENGINES</span>}
+                                  {app.programs.length > 1 && <span className="pl-badge is-dual">{app.programs.length} programs</span>}
                                 </div>
                               </div>
                             </div>
                             <p className="pl-card-use">{app.use}</p>
-                            <button
-                              type="button"
-                              className="pl-launch"
-                              onClick={() => { setLaunchedKey(app.key); setAutoSlide(false) }}
-                            >
-                              {app.kind === 'Web' ? 'Open preview' : 'Launch'}
-                            </button>
+                            <div className="pl-launches">
+                              {app.programs.map((program) => (
+                                <button
+                                  type="button"
+                                  key={program.key}
+                                  className="pl-launch"
+                                  aria-label={`Show ArchiTECH ${program.name}`}
+                                  onClick={() => { setLaunchedKey(program.key); setAutoSlide(false) }}
+                                >
+                                  {app.programs.length > 1 ? program.name : 'Open'}
+                                </button>
+                              ))}
+                            </div>
                           </article>
                         ))}
                       </div>
@@ -413,8 +432,8 @@ export function InteractivePlatformPanel({
           </div>
 
           <div className="pl-statusbar">
-            <span>Click <b>Launch</b> on any of the {SUITE_COUNT} apps to preview its animated live demo inside this window.</span>
-            <span>Native Rust Hub · 6 Disciplines</span>
+            <span>Choose <b>Open</b> or a program name to see its window here. This page shows pictures; the apps themselves run on Windows.</span>
+            <span>Apps and versions as of {SUITE_UPDATED}</span>
           </div>
         </>
       )}

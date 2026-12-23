@@ -3,8 +3,9 @@
   <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
   <path id="chamfer" fill="#4CC9E8" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
   <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
-  <g id="symbol" transform="translate(0.0 2.0) scale(1.0000)">
-    <path fill="#4CC9E8" fill-rule="evenodd" d="M 128 112 L 204 156 L 128 200 L 52 156 Z M 128 168 L 176 140 L 128 112 L 80 140 Z"/>
-    <path fill="#F3F1EC" fill-rule="evenodd" d="M 128 52 L 172 77.4 V 128 L 128 153.4 L 84 128 V 77.4 Z M 128 78 L 106 90.7 V 116 L 128 128.7 L 150 116 V 90.7 Z"/>
+  <g id="symbol" transform="translate(15.6 18) scale(2.20)">
+    <path fill="#F1EFEA" d="M8 87.3 L51.06 12.70 A86.14 86.14 0 0 1 94.14 87.3 A140 140 0 0 0 64 28.17 L53.96 28.17 L24.03 80.01 L28.24 87.3 Z"/>
+    <path fill="#4CC9E8" fill-rule="evenodd" d="M60.3 73.6 L50.6 58.6 A11.4 11.4 0 1 1 70 58.6 Z M55.6 52.8 A4.7 4.7 0 1 0 65 52.8 A4.7 4.7 0 1 0 55.6 52.8 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M39.8 75.5 L51 69 L54.2 73.9 L51.4 75.5 L60.3 80.6 L69.2 75.5 L66.4 73.9 L69.6 69 L80.8 75.5 L60.3 87.3 Z"/>
   </g>
 </svg>

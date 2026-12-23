@@ -3,8 +3,9 @@
   <rect id="tile" x="4" y="4" width="248" height="248" rx="54" fill="#111318"/>
   <path id="chamfer" fill="#818CF8" d="M 192 6 H 198 A 52 52 0 0 1 250 58 V 64 Z"/>
   <rect id="bevel" x="4" y="4" width="248" height="248" rx="54" fill="none" stroke="#2D333E" stroke-width="4"/>
-  <g id="symbol" transform="translate(4.9 2.0) scale(0.9620)">
-    <path fill="#818CF8" fill-rule="evenodd" d="M 52 128 A 76 76 0 0 1 204 128 H 172 A 44 44 0 0 0 84 128 Z M 52 148 H 204 V 176 H 52 Z"/>
-    <path fill="#F3F1EC" fill-rule="evenodd" d="M 128 96 L 160 128 H 96 Z M 128 210 L 96 184 H 160 Z"/>
+  <g id="symbol" transform="translate(15.6 18) scale(2.20)">
+    <path fill="#F1EFEA" d="M8 87.3 L51.06 12.70 A86.14 86.14 0 0 1 94.14 87.3 A140 140 0 0 0 64 28.17 L53.96 28.17 L24.03 80.01 L28.24 87.3 Z"/>
+    <path fill="#818CF8" fill-rule="evenodd" d="M47.6 85.2 A8.2 8.2 0 0 1 45.81 69 A12.4 12.4 0 0 1 69.69 63.74 A10.8 10.8 0 1 1 71.4 85.2 Z"/>
+    <path fill="#F1EFEA" fill-rule="evenodd" d="M59.6 63.4 L67.2 72 L62.2 72 L62.2 80.4 L57 80.4 L57 72 L52 72 Z"/>
   </g>
 </svg>
