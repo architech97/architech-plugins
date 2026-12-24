@@ -52,7 +52,9 @@ def main(platform, updated):
              **({} if (clips / (slug(p['shortName']) + '.mp4')).exists() else {'noPicture': True})}
             for p in app.get('engines') or [app]
         ]
-        groups[-1]['apps'].append({'key': slug(app['shortName']), 'name': app['shortName'], 'use': app['role'], 'logo': logo(app),
+        # An app with one program goes by the program's name, as in the launcher.
+        name = programs[0]['name'] if len(programs) == 1 else app['shortName']
+        groups[-1]['apps'].append({'key': slug(name), 'name': name, 'use': app['role'], 'logo': logo(app),
                                    **({'kind': 'Web'} if web else {}), 'programs': programs})
 
     keys = [p['key'] for g in groups for a in g['apps'] for p in a['programs']]

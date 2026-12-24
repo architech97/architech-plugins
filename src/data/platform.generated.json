@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "groups": [
     {
       "title": "BIM and coordination",
@@ -52,7 +52,7 @@
               "name": "Navis",
               "use": "Combine models, find clashes and follow the project",
               "logo": "navis",
-              "version": "0.3.1135"
+              "version": "0.3.1143"
             }
           ]
         },
@@ -668,7 +668,7 @@
               "name": "ArchiTRON",
               "use": "Talk to your AI assistant",
               "logo": "architron",
-              "version": "0.11.3"
+              "version": "0.13.1"
             },
             {
               "key": "assistant",
@@ -718,8 +718,8 @@
           ]
         },
         {
-          "key": "suite-hub",
-          "name": "Suite Hub",
+          "key": "aec-hub",
+          "name": "AEC Hub",
           "use": "Overview of the Open AEC programs and their versions",
           "logo": "aec-hub",
           "programs": [
