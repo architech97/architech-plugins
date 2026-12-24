@@ -183,14 +183,14 @@
               "name": "Frame Studio",
               "use": "Design window, door and facade frames",
               "logo": "frame-studio",
-              "version": "2026.52.1"
+              "version": "2026.52.7"
             },
             {
               "key": "stair-studio",
               "name": "Stair Studio",
               "use": "Design straight, winding and spiral stairs",
               "logo": "stair-studio",
-              "version": "2026.51.1"
+              "version": "2026.52.3"
             },
             {
               "key": "precast-concrete-studio",
@@ -218,7 +218,7 @@
               "name": "Calc Studio",
               "use": "Estimate construction costs",
               "logo": "calc-studio",
-              "version": "2026.51.0"
+              "version": "2026.52.0"
             }
           ]
         },
@@ -312,7 +312,7 @@
               "name": "Sculta",
               "use": "Make exact solid parts from a short description",
               "logo": "sculta",
-              "version": "0.4.7"
+              "version": "0.4.8"
             }
           ]
         },
@@ -458,7 +458,7 @@
               "name": "Office Studio",
               "use": "Documents, sheets, slides, notes and mail in one window",
               "logo": "office-studio",
-              "version": "2026.51.2"
+              "version": "2026.52.1"
             }
           ]
         },
@@ -743,7 +743,7 @@
               "name": "Explorer",
               "use": "Manage your files with tabs and split view",
               "logo": "explorer",
-              "version": "0.14.1"
+              "version": "0.14.2"
             },
             {
               "key": "inspector",
